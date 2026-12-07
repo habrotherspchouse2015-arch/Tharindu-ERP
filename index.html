@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THARINDU PRO DATABASE & E-BOOK (Cloud Sync Edition)</title>
+
+    <!-- Browser Tab Icon (Inline SVG Favicon & Apple Touch Icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b1120'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23accent)' stroke-width='2.5' opacity='0.85'/%3E%3Cpath d='M14 44 L26 32 L35 38 L50 20' fill='none' stroke='url(%23accent)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M41 20 H50 V29' fill='none' stroke='%23fbbf24' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='14' y='26' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='14'%3ETP%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M14 44 L26 32 L35 38 L50 20' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='14' y='26' fill='%23fbbf24' font-family='Arial,sans-serif' font-weight='800' font-size='14'%3ETP%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Firebase v10.12.2 Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <!-- Chart.js & html2pdf.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .custom-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animated Login Page Styles */
+        .login-aurora-bg {
+            background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0b1120 50%, #0f172a 100%);
+            overflow: hidden;
+        }
+        @keyframes orbDrift1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.15); }
+        }
+        @keyframes orbDrift2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-70px, -45px) scale(1.2); }
+        }
+        @keyframes orbDrift3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -60px) scale(1.1); }
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.22; }
+            85% { opacity: 0.22; }
+            100% { transform: translateY(-15vh) rotate(25deg); opacity: 0; }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(28px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .orb-1 { animation: orbDrift1 14s ease-in-out infinite; }
+        .orb-2 { animation: orbDrift2 18s ease-in-out infinite; }
+        .orb-3 { animation: orbDrift3 16s ease-in-out infinite; }
+        .currency-particle {
+            position: absolute;
+            bottom: -40px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.28);
+            user-select: none;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+        .glass-login-wrap {
+            position: relative;
+            border-radius: 1.75rem;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(16,185,129,0.65), rgba(59,130,246,0.5), rgba(168,85,247,0.65));
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+            animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .glass-login-card {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: calc(1.75rem - 2px);
+        }
+        .animate-float-logo { animation: floatLogo 3.5s ease-in-out infinite; }
+        .animate-pulse-ring { animation: pulseRing 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+        .animate-shake { animation: cardShake 0.42s ease-in-out; }
+        .login-fade-out { opacity: 0; transform: scale(1.03); transition: opacity 0.45s ease, transform 0.45s ease; pointer-events: none; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+    <!-- ========================================================= -->
+    <!-- INITIAL SESSION CHECK SPLASH SCREEN                       -->
+    <!-- ========================================================= -->
+    <div id="auth-splash" class="fixed inset-0 z-[115] login-aurora-bg flex flex-col items-center justify-center p-4 text-white">
+        <div class="w-16 h-16 rounded-2xl bg-slate-900/90 border border-emerald-400/50 flex items-center justify-center shadow-2xl mb-4 animate-float-logo">
+            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                <path d="M12 46 L25 33 L34 39 L52 18" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M42 18 H52 V28" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="12" y="25" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="14">TP</text>
+            </svg>
+        </div>
+        <div class="w-7 h-7 border-3 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin mb-3" style="border-width:3px;"></div>
+        <p class="text-xs sm:text-sm font-bold text-slate-300 tracking-wide">පද්ධතිය පූරණය වෙමින් පවතී... (Checking Session)</p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- STUNNING ANIMATED FIREBASE LOGIN GATE                     -->
+    <!-- ========================================================= -->
+    <div id="login-gate" class="hidden fixed inset-0 z-[100] login-aurora-bg flex items-center justify-center p-4">
+        <!-- Drifting Blurred Aurora Orbs -->
+        <div class="orb-1 absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="orb-2 absolute -bottom-24 -right-24 w-80 h-80 sm:w-96 sm:h-96 bg-emerald-500/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="orb-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-purple-600/25 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Floating Currency Particles -->
+        <span class="currency-particle text-2xl" style="left:8%; animation-duration:15s; animation-delay:0s;">Rs</span>
+        <span class="currency-particle text-3xl" style="left:22%; animation-duration:19s; animation-delay:3s;">$</span>
+        <span class="currency-particle text-2xl" style="left:38%; animation-duration:16s; animation-delay:6s;">€</span>
+        <span class="currency-particle text-3xl" style="left:58%; animation-duration:21s; animation-delay:1.5s;">£</span>
+        <span class="currency-particle text-2xl" style="left:75%; animation-duration:17s; animation-delay:4.5s;">¥</span>
+        <span class="currency-particle text-2xl" style="left:89%; animation-duration:14s; animation-delay:2s;">₹</span>
+
+        <!-- Centered Glassmorphism Card -->
+        <div id="login-card-wrap" class="glass-login-wrap max-w-md w-full z-10">
+            <div class="glass-login-card p-6 sm:p-8 text-white">
+                <!-- Animated Floating Emblem -->
+                <div class="flex flex-col items-center text-center mb-7">
+                    <div class="relative mb-4">
+                        <div class="animate-pulse-ring absolute inset-0 rounded-2xl bg-emerald-400/40"></div>
+                        <div class="animate-float-logo relative w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950 border border-emerald-400/50 flex items-center justify-center shadow-xl">
+                            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                                <path d="M12 46 L25 33 L34 39 L52 18" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M42 18 H52 V28" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="12" y="25" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="14">TP</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-emerald-200 to-amber-200 bg-clip-text text-transparent">
+                        THARINDU PRO DATABASE
+                    </h1>
+                    <p class="text-xs sm:text-sm font-medium text-slate-300 mt-1.5">
+                        ආරක්ෂිත පිවිසුම • Firebase Cloud Sync
+                    </p>
+                </div>
+
+                <!-- Firebase Email / Password Form -->
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Email ලිපිනය (Username)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </span>
+                            <input type="email" id="login-email" required autocomplete="email" placeholder="name@example.com"
+                                class="w-full pl-10 pr-4 py-3 text-sm bg-slate-900/70 text-white placeholder-slate-400 border border-slate-600/80 rounded-xl focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">මුරපදය (Password)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </span>
+                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
+                                class="w-full pl-10 pr-12 py-3 text-sm bg-slate-900/70 text-white placeholder-slate-400 border border-slate-600/80 rounded-xl focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none transition">
+                            <button type="button" onclick="toggleLoginPassword()" id="btn-toggle-pwd" aria-label="Show or Hide Password"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-300 p-1 transition">
+                                <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error Message Box -->
+                    <div id="login-error" class="hidden p-3 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold leading-relaxed"></div>
+
+                    <!-- Animated Submit Button -->
+                    <button type="submit" id="btn-login-submit"
+                        class="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 hover:from-emerald-400 hover:to-blue-500 hover:-translate-y-0.5 active:translate-y-0 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-900/40 transition-all duration-200 flex items-center justify-center gap-2">
+                        <span id="login-btn-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                        <span id="login-btn-text">🔐 පිවිසෙන්න • Sign In</span>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-slate-700/60 text-center">
+                    <p class="text-[11px] text-slate-400">
+                        🛡️ Firebase Console හි අනුමත ගිණුම් වලට පමණක් පිවිසිය හැක
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN APPLICATION SHELL (SHOWN AFTER AUTHENTICATION)       -->
+    <!-- ========================================================= -->
+    <div id="app-shell" class="hidden pb-16">
+        <div class="max-w-[1580px] mx-auto px-3 sm:px-5 pt-4">
+
+            <!-- TOP HEADER -->
+            <header class="bg-slate-900 text-white rounded-2xl shadow-lg p-4 sm:p-5 mb-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4 no-print">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-400 to-indigo-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow shrink-0">
+                        TP
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight">THARINDU PRO DATABASE & E-BOOK</h1>
+                            <span id="sync-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                🟡 Syncing...
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            👤 <span id="header-user-email" class="font-semibold text-emerald-300">-</span> • Real-time Multi-Device Cloud Sync
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Notification Bell -->
+                    <button onclick="toggleNotificationDrawer()" class="relative px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-1.5">
+                        <span>🔔</span>
+                        <span class="hidden sm:inline">Reminders</span>
+                        <span id="bell-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-rose-600 text-white text-[11px] font-extrabold rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                    <button onclick="backupJSON()" class="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl shadow transition">💾 Backup JSON</button>
+                    <button onclick="document.getElementById('restore-file-input').click()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold rounded-xl shadow transition">📂 Restore JSON</button>
+                    <input type="file" id="restore-file-input" accept=".json" class="hidden" onchange="restoreJSON(event)">
+                    <button onclick="requestPasswordAction('RESET_SYSTEM', null, 'සම්පූර්ණ Cloud පද්ධතියේ දත්ත මකා දමන්නද? (Reset System)')" class="px-3 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow transition">⚠️ Reset</button>
+                    <button onclick="handleLogout()" class="px-3 py-2 bg-slate-800 hover:bg-rose-700 border border-slate-600 text-white text-xs font-bold rounded-xl shadow transition">🚪 Logout</button>
+                </div>
+            </header>
+
+            <!-- FIRST-TIME CLOUD MIGRATION BANNER -->
+            <div id="migration-banner" class="hidden mb-4 bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                <div>
+                    <h3 class="text-sm font-extrabold text-indigo-900">☁️ පැරණි දත්ත හමු විය! (Legacy Local Data Found)</h3>
+                    <p class="text-xs text-indigo-700 mt-0.5">ඔබගේ මෙම උපාංගයේ පෙර සුරැකි දත්ත තිබේ. ඒවා Firebase Cloud වෙත එකවර Upload කළ හැකිය.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="migrateLegacyDataToCloud()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold rounded-xl shadow transition">
+                        ⬆️ පැරණි දත්ත Cloud වෙත Upload කරන්න
+                    </button>
+                    <button onclick="document.getElementById('migration-banner').classList.add('hidden')" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl">
+                        පසුව
+                    </button>
+                </div>
+            </div>
+
+            <!-- GLOBAL PERIOD FILTER BAR (2024 - 2070 + MONTH + QUICK BUTTONS) -->
+            <section class="bg-white border border-slate-200 rounded-2xl p-3.5 mb-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-700">📅 කාල පරාසය:</span>
+                    <select id="global-year" onchange="onGlobalFilterChange()" class="px-3 py-2 text-xs sm:text-sm font-bold border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-indigo-400 outline-none"></select>
+                    <select id="global-month" onchange="onGlobalFilterChange()" class="px-3 py-2 text-xs sm:text-sm font-bold border border-slate-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-indigo-400 outline-none">
+                        <option value="ALL">සියලුම මාස (All Months)</option>
+                        <option value="01">01 - ජනවාරි (January)</option>
+                        <option value="02">02 - පෙබරවාරි (February)</option>
+                        <option value="03">03 - මාර්තු (March)</option>
+                        <option value="04">04 - අප්‍රේල් (April)</option>
+                        <option value="05">05 - මැයි (May)</option>
+                        <option value="06">06 - ජූනි (June)</option>
+                        <option value="07">07 - ජූලි (July)</option>
+                        <option value="08">08 - අගෝස්තු (August)</option>
+                        <option value="09">09 - සැප්තැම්බර් (September)</option>
+                        <option value="10">10 - ඔක්තෝබර් (October)</option>
+                        <option value="11">11 - නොවැම්බර් (November)</option>
+                        <option value="12">12 - දෙසැම්බර් (December)</option>
+                    </select>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setFilterThisMonth()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition">
+                        📌 වත්මන් මාසය (This Month)
+                    </button>
+                    <button onclick="setFilterAllData()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl shadow-sm transition">
+                        🌐 සියල්ල (All Data)
+                    </button>
+                    <span id="active-period-pill" class="px-3 py-1.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-xl text-xs font-extrabold"></span>
+                </div>
+            </section>
+
+            <!-- LIVE ONLINE EXCHANGE RATES STRIP -->
+            <section class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-5 shadow-sm no-print">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-extrabold text-amber-900 text-xs sm:text-sm">💱 Live Exchange Rates (1 Unit = LKR)</span>
+                        <span id="rate-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">Ready</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openAddCurrencyModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
+                            + නව විදේශ මුදල් ඒකකයක් (Add Currency)
+                        </button>
+                        <button id="btn-refresh-rates" onclick="fetchLiveRates(true)" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
+                            🔄 Live Rates යාවත්කාලීන කරන්න
+                        </button>
+                    </div>
+                </div>
+                <div id="rates-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-2"></div>
+            </section>
+
+            <!-- 10 NAVIGATION TABS -->
+            <nav class="flex overflow-x-auto custom-scroll gap-1.5 pb-0.5 no-print" id="main-tabs">
+                <button onclick="openTab('tab-dash')" data-tab="tab-dash" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">📊 1. මුල් පිටුව</button>
+                <button onclick="openTab('tab-ebook')" data-tab="tab-ebook" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">📖 2. Master E-Book</button>
+                <button onclick="openTab('tab-tours')" data-tab="tab-tours" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">🚐 3. ටුවර්ස්</button>
+                <button onclick="openTab('tab-vault')" data-tab="tab-vault" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">💱 4. විදේශ මුදල්</button>
+                <button onclick="openTab('tab-withdraws')" data-tab="tab-withdraws" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">💸 5. මුදල් ගැනීම්</button>
+                <button onclick="openTab('tab-loans-given')" data-tab="tab-loans-given" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">🤝 6. දුන් ණය</button>
+                <button onclick="openTab('tab-my-loans')" data-tab="tab-my-loans" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">🏦 7. මම ගත්ත ණය</button>
+                <button onclick="openTab('tab-bankbook')" data-tab="tab-bankbook" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">📘 8. බැංකු පොත</button>
+                <button onclick="openTab('tab-progress')" data-tab="tab-progress" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">📈 9. ප්‍රගති වාර්තාව</button>
+                <button onclick="openTab('tab-logs')" data-tab="tab-logs" class="tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition">🛡️ 10. ආරක්ෂක සටහන්</button>
+            </nav>
+
+            <!-- MAIN CONTENT WRAPPER -->
+            <main class="bg-white rounded-b-2xl rounded-tr-2xl shadow-lg border border-slate-200 p-4 sm:p-6">
+
+                <!-- ================================================= -->
+                <!-- TAB 1: DASHBOARD & GROWTH CHARTS                  -->
+                <!-- ================================================= -->
+                <div id="tab-dash" class="tab-panel">
+                    <!-- Notification Alert Banner -->
+                    <div id="dash-alerts-banner" class="hidden mb-5 bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 shadow-sm no-print">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-extrabold text-rose-800">🔔 ගෙවීම් සහ තැන්පතු මතක් කිරීම් (Active Reminders)</h3>
+                            <button onclick="toggleNotificationDrawer()" class="text-xs font-bold text-rose-700 hover:underline">සඟවන්න</button>
+                        </div>
+                        <div id="dash-alerts-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="text-base sm:text-xl font-extrabold text-slate-800">📊 මුල් පිටුව — ආදායම්, වියදම් සහ වර්ධන සාරාංශය</h2>
+                            <p class="text-xs text-slate-500">Dashboard Overview, Monthly Line Chart & Cumulative Growth</p>
+                        </div>
+                        <button onclick="downloadSectionPDF('dash-pdf-area', 'Dashboard Summary', 'Dashboard_Summary', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">
+                            📄 PDF Download
+                        </button>
+                    </div>
+
+                    <div id="dash-pdf-area">
+                        <!-- 9 KPI Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
+                            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-slate-300">1. අතේ ඇති මුදල් (Cash in Hand - LKR)</p>
+                                <h3 id="kpi-cash" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-amber-500 to-amber-600 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-amber-100">2. විදේශ මුදල් වටිනාකම (Foreign Live LKR)</p>
+                                <h3 id="kpi-foreign" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-emerald-100">3. මුළු ආදායම (Total Income - Period)</p>
+                                <h3 id="kpi-income" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-rose-600 to-red-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-rose-100">4. මුළු වියදම (Total Expenses - Period)</p>
+                                <h3 id="kpi-expense" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-indigo-600 to-blue-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-indigo-100">5. ශුද්ධ ඉතිරිය / ලාභය (Net Savings/Profit)</p>
+                                <h3 id="kpi-net" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-cyan-600 to-sky-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-cyan-100">6. ලැබිය යුතු ටුවර් මුදල් (Pending Tour)</p>
+                                <h3 id="kpi-pending" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-purple-600 to-violet-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-purple-100">7. අයවිය යුතු ණය (Loans Given Pending)</p>
+                                <h3 id="kpi-loans-given" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-orange-600 to-amber-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-orange-100">8. ගෙවිය යුතු ණය (My Loans Balance)</p>
+                                <h3 id="kpi-my-loans" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                            </div>
+                            <div class="bg-gradient-to-br from-teal-600 to-emerald-700 text-white p-4 rounded-2xl shadow">
+                                <p class="text-[11px] font-bold uppercase text-teal-100">9. බැංකු පොතේ ඉතිරිය (Bank Book)</p>
+                                <h3 id="kpi-bankbook" class="text-xl sm:text-2xl font-extrabold mt-1">Rs. 0.00</h3>
+                                <p id="kpi-bankbook-target" class="text-[11px] text-teal-100 mt-0.5">Target: Rs. 60,000.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Two Side-by-Side Chart.js Visualizations -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <h3 class="text-sm font-extrabold text-slate-800 mb-1">📈 මාසික ආදායම්, වියදම් සහ ශුද්ධ ලාභය (Line Chart)</h3>
+                                <p id="chart1-sub" class="text-xs text-slate-500 mb-3">Monthly Income vs Expenses vs Net</p>
+                                <div class="relative h-[280px] w-full">
+                                    <canvas id="chart-monthly-line"></canvas>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <h3 class="text-sm font-extrabold text-slate-800 mb-1">📊 ආදායම් / වියදම් වර්ධන ප්‍රස්ථාරය (Cumulative Growth)</h3>
+                                <p class="text-xs text-slate-500 mb-3">Cumulative Net Savings & Financial Growth</p>
+                                <div class="relative h-[280px] w-full">
+                                    <canvas id="chart-growth"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 2: MASTER E-BOOK                              -->
+                <!-- ================================================= -->
+                <div id="tab-ebook" class="tab-panel hidden">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 id="eb-form-title" class="text-sm sm:text-base font-extrabold text-slate-800">📖 E-Book නව සටහනක් (Direct Income / Expense)</h2>
+                            <button id="btn-cancel-eb" onclick="resetEbookForm()" class="hidden px-3 py-1 bg-slate-300 text-slate-800 text-xs font-bold rounded-lg">Cancel Edit</button>
+                        </div>
+                        <input type="hidden" id="eb-edit-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">දිනය (Date)</label><input type="date" id="eb-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">වර්ගය (Type)</label>
+                                <select id="eb-type" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl bg-white">
+                                    <option value="INCOME">➕ ආදායම (Income)</option>
+                                    <option value="EXPENSE">➖ වියදම (Expense)</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">කාණ්ඩය (Category)</label>
+                                <select id="eb-cat" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                                    <option value="සාමාන්‍ය ආදායම">සාමාන්‍ය ආදායම</option>
+                                    <option value="ඉන්ධන">ඉන්ධන (Fuel)</option>
+                                    <option value="ආහාර">ආහාර (Food)</option>
+                                    <option value="නිවසේ වියදම්">නිවසේ වියදම් (Home)</option>
+                                    <option value="බිල්පත්">බිල්පත් (Bills)</option>
+                                    <option value="වාහන අලුත්වැඩියා">වාහන අලුත්වැඩියා</option>
+                                    <option value="වෙනත්">වෙනත් (Other)</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">මුදල (LKR)</label><input type="number" step="0.01" id="eb-amount" placeholder="0.00" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">ක්‍රමය (Method)</label>
+                                <select id="eb-method" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                                    <option value="Cash">Cash</option>
+                                    <option value="Bank">Bank</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">විස්තරය (Description)</label><input type="text" id="eb-desc" placeholder="විස්තරය..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <button id="btn-save-eb" onclick="saveEbookEntry()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow transition">+ E-Book වෙත සුරකින්න</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-2.5 mb-4 no-print">
+                        <div class="flex flex-wrap gap-2">
+                            <input type="text" id="eb-search" oninput="renderEbook()" placeholder="🔍 Search E-Book..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-xl w-full sm:w-56">
+                            <select id="eb-filter-type" onchange="renderEbook()" class="px-3 py-1.5 text-xs font-bold border border-slate-300 rounded-xl bg-white">
+                                <option value="ALL">All Types</option>
+                                <option value="INCOME">Income (+)</option>
+                                <option value="EXPENSE">Expense (-)</option>
+                            </select>
+                            <select id="eb-filter-mark" onchange="renderEbook()" class="px-3 py-1.5 text-xs font-bold border border-slate-300 rounded-xl bg-white">
+                                <option value="ALL">All Status</option>
+                                <option value="MARKED">✓ Verified Only</option>
+                                <option value="UNMARKED">Unverified Only</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="exportEbookCSV()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow transition">📊 CSV Export</button>
+                            <button onclick="downloadSectionPDF('ebook-pdf-area', 'Master E-Book Ledger', 'Master_EBook', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition">📄 PDF Download</button>
+                        </div>
+                    </div>
+
+                    <div id="ebook-pdf-area">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex justify-between"><span class="text-xs font-bold text-emerald-800">ආදායම (+ Income)</span><span id="eb-sum-in" class="text-sm font-extrabold text-emerald-700">Rs. 0.00</span></div>
+                            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex justify-between"><span class="text-xs font-bold text-rose-800">වියදම (- Expense)</span><span id="eb-sum-out" class="text-sm font-extrabold text-rose-700">Rs. 0.00</span></div>
+                            <div class="bg-slate-100 border border-slate-300 rounded-xl p-3 flex justify-between"><span class="text-xs font-bold text-slate-700">ශුද්ධ වෙනස (Net)</span><span id="eb-sum-net" class="text-sm font-extrabold text-slate-900">Rs. 0.00</span></div>
+                        </div>
+                        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-800 text-white text-xs uppercase">
+                                    <tr>
+                                        <th class="p-2.5 text-center w-14">Mark ✓</th>
+                                        <th class="p-2.5 whitespace-nowrap">දිනය</th>
+                                        <th class="p-2.5 whitespace-nowrap">මූලාශ්‍රය / කාණ්ඩය</th>
+                                        <th class="p-2.5">විස්තරය</th>
+                                        <th class="p-2.5 text-right text-emerald-300 whitespace-nowrap">ආදායම (+)</th>
+                                        <th class="p-2.5 text-right text-rose-300 whitespace-nowrap">වියදම (-)</th>
+                                        <th class="p-2.5 text-right whitespace-nowrap">Cash Balance</th>
+                                        <th class="p-2.5 text-center no-print">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ebook-body" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 3: TOURS & AUTO DAILY BATA                    -->
+                <!-- ================================================= -->
+                <div id="tab-tours" class="tab-panel hidden">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 id="tour-form-title" class="text-sm sm:text-base font-extrabold text-slate-800">🚐 නව ටුවර් එකක් ඇතුළත් කරන්න (Add New Tour)</h2>
+                            <button id="btn-cancel-tour" onclick="resetTourForm()" class="hidden px-3 py-1 bg-slate-300 text-slate-800 text-xs font-bold rounded-lg">Cancel Edit</button>
+                        </div>
+                        <input type="hidden" id="t-edit-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">Start Date</label><input type="date" id="t-start" onchange="calcTourBata()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">End Date</label><input type="date" id="t-end" onchange="calcTourBata()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-indigo-700 mb-1">දින ගණන (Auto Days)</label><input type="number" id="t-days" readonly value="1" class="w-full px-3 py-2 text-sm font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-xl"></div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">Tour Name</label><input type="text" id="t-name" placeholder="e.g., Ella - Kandy 5 Days" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">දවසට බටා (Daily Bata LKR)</label><input type="number" step="0.01" id="t-daily-bata" value="0" oninput="calcTourBata()" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-emerald-700 mb-1">මුළු බටා (Total Bata = Daily × Days)</label><input type="number" step="0.01" id="t-bata" readonly value="0" class="w-full px-3 py-2 text-sm font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl"></div>
+                            <div><label class="block text-xs font-bold text-blue-700 mb-1">Tour Income (LKR)</label><input type="number" step="0.01" id="t-income" value="0" class="w-full px-3 py-2 text-sm font-bold border border-blue-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-rose-600 mb-1">Expenses (LKR)</label><input type="number" step="0.01" id="t-exp" value="0" class="w-full px-3 py-2 text-sm border border-rose-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-emerald-700 mb-1">Paid Mudal (ලැබුණු මුදල - LKR)</label><input type="number" step="0.01" id="t-paid" value="0" class="w-full px-3 py-2 text-sm border border-emerald-300 rounded-xl bg-white"></div>
+                            <div class="sm:col-span-3"><label class="block text-xs font-bold text-slate-600 mb-1">Notes (සටහන්)</label><input type="text" id="t-notes" placeholder="Optional tour notes..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                        </div>
+
+                        <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                            <p class="text-xs font-bold text-amber-900 mb-2">💰 Foreign Tips & LKR Tip (විදේශ මුදල් අගයන් කෙළින්ම ඇතුළත් කරන්න)</p>
+                            <div id="tour-tips-inputs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+                        </div>
+                        <button id="btn-save-tour" onclick="saveTour()" class="mt-4 w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow transition">💾 Save Tour</button>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-800">📋 ටුවර්ස් ලැයිස්තුව (Tours Table)</h3>
+                        <button onclick="downloadSectionPDF('tours-pdf-area', 'Tours Report', 'Tours_Report', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">📄 PDF Download</button>
+                    </div>
+
+                    <div id="tours-pdf-area" class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="p-2.5">Start</th>
+                                    <th class="p-2.5">End</th>
+                                    <th class="p-2.5 text-center">Days</th>
+                                    <th class="p-2.5">Tour Name</th>
+                                    <th class="p-2.5 text-right">Bata (Daily / Total)</th>
+                                    <th class="p-2.5 text-right">Tour Income</th>
+                                    <th class="p-2.5 text-right">Expenses</th>
+                                    <th class="p-2.5 text-right">Paid</th>
+                                    <th class="p-2.5 text-right">Pending</th>
+                                    <th class="p-2.5">Foreign Tips</th>
+                                    <th class="p-2.5 text-center no-print">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tours-body" class="divide-y divide-slate-200"></tbody>
+                            <tfoot id="tours-foot" class="bg-slate-100 font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 4: FOREIGN VAULT                              -->
+                <!-- ================================================= -->
+                <div id="tab-vault" class="tab-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">💱 විදේශ මුදල් ගබඩාව (Foreign Vault)</h2>
+                            <p class="text-xs text-slate-500">Live LKR values update automatically from online exchange rates.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button onclick="openAddCurrencyModal()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow">+ නව මුදල් ඒකකයක්</button>
+                            <button onclick="openFxModal('DEPOSIT')" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow">+ අමතර තැන්පතුව</button>
+                            <button onclick="openFxModal('EXCHANGE')" class="px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow">💱 LKR වලට මාරු කරන්න</button>
+                            <button onclick="downloadSectionPDF('vault-pdf-area', 'Foreign Currency Vault', 'Foreign_Vault', 'landscape')" class="px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow">📄 PDF Download</button>
+                        </div>
+                    </div>
+
+                    <div id="vault-pdf-area">
+                        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl mb-6">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-800 text-white text-xs uppercase">
+                                    <tr>
+                                        <th class="p-3">Currency</th>
+                                        <th class="p-3 text-right">Tips + Deposits</th>
+                                        <th class="p-3 text-right">Exchanged</th>
+                                        <th class="p-3 text-right">Net Saved Balance</th>
+                                        <th class="p-3 text-right">Live Rate (LKR)</th>
+                                        <th class="p-3 text-right">Live Value (LKR)</th>
+                                        <th class="p-3 text-center no-print">Manage</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vault-body" class="divide-y divide-slate-200"></tbody>
+                                <tfoot class="bg-amber-50 font-bold">
+                                    <tr>
+                                        <td colspan="5" class="p-3 text-right text-amber-900">Total Foreign Vault Live Value (LKR):</td>
+                                        <td id="vault-total" class="p-3 text-right text-base text-emerald-700 font-extrabold">Rs. 0.00</td>
+                                        <td class="no-print"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <h3 class="text-sm font-extrabold text-slate-700 mb-2">📜 Exchange & Manual Deposit History</h3>
+                        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-700 text-white text-xs uppercase">
+                                    <tr>
+                                        <th class="p-2.5">Date</th>
+                                        <th class="p-2.5">Type</th>
+                                        <th class="p-2.5">Currency</th>
+                                        <th class="p-2.5 text-right">Foreign Amt</th>
+                                        <th class="p-2.5 text-right">Rate</th>
+                                        <th class="p-2.5 text-right">LKR Received</th>
+                                        <th class="p-2.5">Note</th>
+                                        <th class="p-2.5 text-center no-print">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fx-history-body" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 5: WITHDRAWALS                                -->
+                <!-- ================================================= -->
+                <div id="tab-withdraws" class="tab-panel hidden">
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 mb-5 no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 id="wd-form-title" class="text-sm sm:text-base font-extrabold text-rose-900">💸 මුදල් ගැනීම් (Add Withdrawal)</h2>
+                            <button id="btn-cancel-wd" onclick="resetWithdrawForm()" class="hidden px-3 py-1 bg-slate-300 text-slate-800 text-xs font-bold rounded-lg">Cancel Edit</button>
+                        </div>
+                        <input type="hidden" id="wd-edit-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <div><label class="block text-xs font-bold text-rose-900 mb-1">දිනය (Date)</label><input type="date" id="wd-date" class="w-full px-3 py-2 text-sm border border-rose-300 rounded-xl bg-white"></div>
+                            <div class="sm:col-span-2"><label class="block text-xs font-bold text-rose-900 mb-1">හේතුව (Reason)</label><input type="text" id="wd-reason" placeholder="මුදල් ගත් හේතුව..." class="w-full px-3 py-2 text-sm border border-rose-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-rose-900 mb-1">මුදල (LKR)</label><input type="number" step="0.01" id="wd-amount" placeholder="0.00" class="w-full px-3 py-2 text-sm font-bold border border-rose-300 rounded-xl bg-white"></div>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <button id="btn-save-wd" onclick="saveWithdraw()" class="w-full sm:w-auto px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl shadow transition">+ Save Withdrawal</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-800">📋 මුදල් ගැනීම් ලැයිස්තුව (Withdrawals)</h3>
+                        <button onclick="downloadSectionPDF('wd-pdf-area', 'Withdrawals Report', 'Withdrawals', 'portrait')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">📄 PDF Download</button>
+                    </div>
+                    <div id="wd-pdf-area" class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr><th class="p-3">Date</th><th class="p-3">Reason</th><th class="p-3 text-right">Amount (LKR)</th><th class="p-3 text-center no-print">Actions</th></tr>
+                            </thead>
+                            <tbody id="wd-body" class="divide-y divide-slate-200"></tbody>
+                            <tfoot id="wd-foot" class="bg-slate-100 font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 6: LOANS GIVEN                                -->
+                <!-- ================================================= -->
+                <div id="tab-loans-given" class="tab-panel hidden">
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 mb-5 no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 id="lg-form-title" class="text-sm sm:text-base font-extrabold text-purple-900">🤝 අන් අයට දුන් ණය (Add Loan Given)</h2>
+                            <button id="btn-cancel-lg" onclick="resetLoanGivenForm()" class="hidden px-3 py-1 bg-slate-300 text-slate-800 text-xs font-bold rounded-lg">Cancel Edit</button>
+                        </div>
+                        <input type="hidden" id="lg-edit-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div><label class="block text-xs font-bold text-purple-900 mb-1">දුන් දිනය</label><input type="date" id="lg-date" class="w-full px-3 py-2 text-sm border border-purple-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-purple-900 mb-1">පුද්ගලයාගේ නම</label><input type="text" id="lg-name" placeholder="කාටද දුන්නේ?" class="w-full px-3 py-2 text-sm border border-purple-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-purple-900 mb-1">ණය මුදල (LKR)</label><input type="number" step="0.01" id="lg-amount" placeholder="0.00" class="w-full px-3 py-2 text-sm font-bold border border-purple-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-purple-900 mb-1">දුරකථන / සටහන</label><input type="text" id="lg-note" placeholder="Phone / Note..." class="w-full px-3 py-2 text-sm border border-purple-300 rounded-xl bg-white"></div>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <button id="btn-save-lg" onclick="saveLoanGiven()" class="w-full sm:w-auto px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm rounded-xl shadow transition">+ Save Loan Given</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-800">📋 දුන් ණය ලැයිස්තුව (Loans Given)</h3>
+                        <button onclick="downloadSectionPDF('lg-pdf-area', 'Loans Given Report', 'Loans_Given', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">📄 PDF Download</button>
+                    </div>
+                    <div id="lg-pdf-area" class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="p-3">Date</th>
+                                    <th class="p-3">Person & Note</th>
+                                    <th class="p-3 text-right">Loan Amt</th>
+                                    <th class="p-3">Repayments History</th>
+                                    <th class="p-3 text-right">Total Paid</th>
+                                    <th class="p-3 text-right">Pending</th>
+                                    <th class="p-3 text-center no-print">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lg-body" class="divide-y divide-slate-200"></tbody>
+                            <tfoot id="lg-foot" class="bg-slate-100 font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 7: MY LOANS (APPLIED LOANS)                   -->
+                <!-- ================================================= -->
+                <div id="tab-my-loans" class="tab-panel hidden">
+                    <div class="bg-orange-50 border border-orange-200 rounded-2xl p-4 mb-5 no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <h2 id="ml-form-title" class="text-sm sm:text-base font-extrabold text-orange-900">🏦 මම ගත්ත ණය (Add My Loan)</h2>
+                            <button id="btn-cancel-ml" onclick="resetMyLoanForm()" class="hidden px-3 py-1 bg-slate-300 text-slate-800 text-xs font-bold rounded-lg">Cancel Edit</button>
+                        </div>
+                        <input type="hidden" id="ml-edit-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div><label class="block text-xs font-bold text-orange-900 mb-1">බැංකුව / ආයතනය (Lender)</label><input type="text" id="ml-lender" placeholder="e.g., BOC / Commercial Bank" class="w-full px-3 py-2 text-sm border border-orange-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-orange-900 mb-1">කාරණය / ගිණුම් අංකය</label><input type="text" id="ml-purpose" placeholder="Purpose / Account No" class="w-full px-3 py-2 text-sm border border-orange-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-orange-900 mb-1">මුළු ණය මුදල (LKR)</label><input type="number" step="0.01" id="ml-total" placeholder="0.00" class="w-full px-3 py-2 text-sm font-bold border border-orange-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-orange-900 mb-1">මාසික වාරිකය (LKR)</label><input type="number" step="0.01" id="ml-inst" placeholder="0.00" class="w-full px-3 py-2 text-sm font-bold border border-orange-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-orange-900 mb-1">ආරම්භක දිනය (Start Date)</label><input type="date" id="ml-start" class="w-full px-3 py-2 text-sm border border-orange-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-rose-700 mb-1">ඊළඟ ගෙවීමේ දිනය (Next Due Date)</label><input type="date" id="ml-nextdue" class="w-full px-3 py-2 text-sm font-bold border border-rose-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-orange-900 mb-1">මතක් කිරීම (Days Before)</label><input type="number" id="ml-remdays" value="5" min="1" max="30" class="w-full px-3 py-2 text-sm border border-orange-300 rounded-xl bg-white"></div>
+                            <div class="flex items-end"><button id="btn-save-ml" onclick="saveMyLoan()" class="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm rounded-xl shadow transition">+ Save My Loan</button></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-800">📋 මම ගත්ත ණය විස්තර (My Loans)</h3>
+                        <button onclick="downloadSectionPDF('ml-pdf-area', 'My Applied Loans Report', 'My_Loans', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">📄 PDF Download</button>
+                    </div>
+                    <div id="ml-pdf-area" class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="p-3">Lender & Purpose</th>
+                                    <th class="p-3 text-right">Total / Monthly</th>
+                                    <th class="p-3">Next Due Date</th>
+                                    <th class="p-3">Payment History</th>
+                                    <th class="p-3 text-right">Total Paid</th>
+                                    <th class="p-3 text-right">Remaining</th>
+                                    <th class="p-3 text-center no-print">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ml-body" class="divide-y divide-slate-200"></tbody>
+                            <tfoot id="ml-foot" class="bg-slate-100 font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 8: BANK BOOK (Rs. 1,000 x 5 YEARS)            -->
+                <!-- ================================================= -->
+                <div id="tab-bankbook" class="tab-panel hidden">
+                    <!-- Configurable Plan Settings -->
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 mb-5 no-print">
+                        <h2 class="text-sm sm:text-base font-extrabold text-teal-900 mb-3">⚙️ බැංකු පොතේ සැලැස්ම (Bank Book Plan Settings)</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <div class="lg:col-span-2"><label class="block text-xs font-bold text-teal-900 mb-1">බැංකුව / ගිණුම් නම</label><input type="text" id="bp-bank" class="w-full px-3 py-2 text-sm border border-teal-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-teal-900 mb-1">මාසික මුදල (LKR)</label><input type="number" step="0.01" id="bp-monthly" class="w-full px-3 py-2 text-sm font-bold border border-teal-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-teal-900 mb-1">අවුරුදු ගණන (Years)</label><input type="number" id="bp-years" class="w-full px-3 py-2 text-sm font-bold border border-teal-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-teal-900 mb-1">මාසික දිනය (Due Day)</label><input type="number" min="1" max="31" id="bp-dueday" class="w-full px-3 py-2 text-sm border border-teal-300 rounded-xl bg-white"></div>
+                            <div><label class="block text-xs font-bold text-teal-900 mb-1">ආරම්භක මාසය</label><input type="month" id="bp-startmonth" class="w-full px-3 py-2 text-sm border border-teal-300 rounded-xl bg-white"></div>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <button onclick="saveBankPlanSettings()" class="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow transition">💾 සැලැස්ම සුරකින්න</button>
+                        </div>
+                    </div>
+
+                    <!-- Big Progress Summary Card + Quick 1-click Deposit -->
+                    <div id="bb-pdf-area">
+                        <div class="bg-gradient-to-r from-teal-700 to-emerald-700 text-white rounded-2xl p-5 mb-5 shadow-md">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-3">
+                                <div>
+                                    <h3 id="bb-summary-title" class="text-base sm:text-lg font-extrabold">📘 මගේ බැංකු පොත</h3>
+                                    <p id="bb-summary-sub" class="text-xs text-teal-100 mt-0.5">Rs. 1,000 × 60 Months = Rs. 60,000.00</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 no-print">
+                                    <span id="bb-month-status" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20">Checking...</span>
+                                    <button onclick="quickDepositCurrentMonth()" id="btn-quick-bb" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-xl shadow transition">
+                                        + මෙම මාසයේ රු. 1,000 තැන්පත් කරන්න
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="w-full bg-black/25 rounded-full h-3.5 overflow-hidden mb-2">
+                                <div id="bb-progress-bar" class="bg-amber-300 h-3.5 rounded-full transition-all duration-500" style="width:0%"></div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-bold mt-3">
+                                <div class="bg-white/10 rounded-xl p-2.5"><span class="text-teal-200 block text-[11px]">ගෙවූ මාස</span><span id="bb-paid-months" class="text-sm font-extrabold">0 / 60</span></div>
+                                <div class="bg-white/10 rounded-xl p-2.5"><span class="text-teal-200 block text-[11px]">මුළු ඉතිරිය</span><span id="bb-total-saved" class="text-sm font-extrabold">Rs. 0.00</span></div>
+                                <div class="bg-white/10 rounded-xl p-2.5"><span class="text-teal-200 block text-[11px]">ඉතිරි මාස</span><span id="bb-rem-months" class="text-sm font-extrabold">60</span></div>
+                                <div class="bg-white/10 rounded-xl p-2.5"><span class="text-teal-200 block text-[11px]">ඉතිරි ඉලක්කය</span><span id="bb-rem-amt" class="text-sm font-extrabold">Rs. 60,000.00</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Deposit Form -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 no-print">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 id="bd-form-title" class="text-sm font-extrabold text-slate-800">➕ තැන්පතුවක් සටහන් කරන්න (Add/Edit Deposit)</h3>
+                                <button id="btn-cancel-bd" onclick="resetBankDepForm()" class="hidden px-3 py-1 bg-slate-300 text-slate-800 text-xs font-bold rounded-lg">Cancel Edit</button>
+                            </div>
+                            <input type="hidden" id="bd-edit-id" value="">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                <div><label class="block text-xs font-bold text-slate-600 mb-1">අදාළ මාසය (For Month)</label><input type="month" id="bd-month" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                                <div><label class="block text-xs font-bold text-slate-600 mb-1">තැන්පත් කළ දිනය</label><input type="date" id="bd-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                                <div><label class="block text-xs font-bold text-slate-600 mb-1">මුදල (LKR)</label><input type="number" step="0.01" id="bd-amount" value="1000" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl bg-white"></div>
+                                <div><label class="block text-xs font-bold text-slate-600 mb-1">රිසිට් / සටහන</label><input type="text" id="bd-note" placeholder="Receipt / Note..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></div>
+                                <div class="flex items-end"><button id="btn-save-bd" onclick="saveBankDeposit()" class="w-full py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl shadow transition">+ Save Deposit</button></div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-sm font-extrabold text-slate-800">📋 තැන්පතු ඉතිහාසය (Deposits Table)</h3>
+                            <button onclick="downloadSectionPDF('bb-pdf-area', 'Bank Book Savings Report', 'Bank_Book', 'portrait')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">📄 PDF Download</button>
+                        </div>
+                        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-800 text-white text-xs uppercase">
+                                    <tr><th class="p-2.5 text-center">#</th><th class="p-2.5">For Month</th><th class="p-2.5">Deposit Date</th><th class="p-2.5 text-right">Amount (LKR)</th><th class="p-2.5">Receipt / Note</th><th class="p-2.5 text-center no-print">Actions</th></tr>
+                                </thead>
+                                <tbody id="bd-body" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 9: PROGRESS REPORT                            -->
+                <!-- ================================================= -->
+                <div id="tab-progress" class="tab-panel hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">📈 මාසික / වාර්ෂික ප්‍රගති වාර්තාව (Progress Report)</h2>
+                            <p class="text-xs text-slate-500">Breakdown for selected year (or All Years)</p>
+                        </div>
+                        <button onclick="downloadSectionPDF('prog-pdf-area', 'Monthly & Yearly Progress Report', 'Progress_Report', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print">📄 PDF Download</button>
+                    </div>
+                    <div id="prog-pdf-area" class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="p-3">Month</th>
+                                    <th class="p-3 text-right">Total Bata</th>
+                                    <th class="p-3 text-right">Tour Income</th>
+                                    <th class="p-3 text-right">Direct Income</th>
+                                    <th class="p-3 text-right">Foreign Tips (LKR)</th>
+                                    <th class="p-3 text-right text-rose-300">Expenses & Withdrawals</th>
+                                    <th class="p-3 text-right text-teal-300">Bank Savings</th>
+                                    <th class="p-3 text-right text-emerald-300">Net Profit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prog-body" class="divide-y divide-slate-200"></tbody>
+                            <tfoot id="prog-foot" class="bg-slate-100 font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- TAB 10: ACTIVITY & DELETE LOG                     -->
+                <!-- ================================================= -->
+                <div id="tab-logs" class="tab-panel hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">🛡️ ආරක්ෂක සටහන් (Activity & Delete Log)</h2>
+                            <p class="text-xs text-slate-500">All password-protected deletions and critical system actions</p>
+                        </div>
+                        <div class="flex gap-2 no-print">
+                            <input type="text" id="log-search" oninput="renderDeleteLogs()" placeholder="🔍 Search logs..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-xl">
+                            <button onclick="downloadSectionPDF('logs-pdf-area', 'Activity & Delete Log', 'Security_Logs', 'landscape')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition">📄 PDF Download</button>
+                        </div>
+                    </div>
+                    <div id="logs-pdf-area" class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-white text-xs uppercase">
+                                <tr>
+                                    <th class="p-3 whitespace-nowrap">Date / Time</th>
+                                    <th class="p-3">User Email</th>
+                                    <th class="p-3">Module / Type</th>
+                                    <th class="p-3">Details</th>
+                                    <th class="p-3">Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-body" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALS (NO BROWSER ALERT/CONFIRM/PROMPT)                  -->
+    <!-- ========================================================= -->
+
+    <!-- 1. Password Safeguard Modal -->
+    <div id="modal-password" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 class="text-lg font-extrabold text-rose-600 mb-1">🔒 ආරක්ෂක තහවුරු කිරීම</h3>
+            <p id="pwd-desc" class="text-sm text-slate-700 mb-3"></p>
+            <div class="space-y-3 mb-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Admin Password</label>
+                    <input type="password" id="pwd-input" placeholder="Enter Password..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-400 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">හේතුව (Reason - Optional)</label>
+                    <input type="text" id="pwd-reason" placeholder="මකා දැමීමට හේතුව..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm outline-none">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('modal-password')" class="px-4 py-2 bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">Cancel</button>
+                <button onclick="confirmPasswordAction()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold rounded-xl">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Add Custom Currency Modal -->
+    <div id="modal-currency" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 class="text-lg font-extrabold text-emerald-700 mb-3">💱 නව විදේශ මුදල් ඒකකයක්</h3>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Quick Select</label>
+                    <select id="curr-preset" onchange="onCurrencyPreset()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                        <option value="">-- Select or Type Custom --</option>
+                        <option value="AUD|Australian Dollar|A$">AUD - Australian Dollar (A$)</option>
+                        <option value="CAD|Canadian Dollar|C$">CAD - Canadian Dollar (C$)</option>
+                        <option value="AED|UAE Dirham|AED">AED - UAE Dirham</option>
+                        <option value="CHF|Swiss Franc|Fr">CHF - Swiss Franc (Fr)</option>
+                        <option value="SGD|Singapore Dollar|S$">SGD - Singapore Dollar (S$)</option>
+                        <option value="CNY|Chinese Yuan|¥">CNY - Chinese Yuan (¥)</option>
+                        <option value="SAR|Saudi Riyal|SAR">SAR - Saudi Riyal</option>
+                        <option value="MYR|Malaysian Ringgit|RM">MYR - Malaysian Ringgit (RM)</option>
+                        <option value="RUB|Russian Ruble|₽">RUB - Russian Ruble (₽)</option>
+                        <option value="QAR|Qatari Riyal|QR">QAR - Qatari Riyal (QR)</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-bold text-slate-600 mb-1">Code (3 letters)</label><input type="text" id="curr-code" maxlength="3" placeholder="AUD" class="w-full px-3 py-2 text-sm font-bold uppercase border border-slate-300 rounded-xl"></div>
+                    <div><label class="block text-xs font-bold text-slate-600 mb-1">Symbol</label><input type="text" id="curr-sym" maxlength="5" placeholder="A$" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl"></div>
+                </div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Name</label><input type="text" id="curr-name" placeholder="Australian Dollar" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Initial Rate (1 Unit = LKR)</label><input type="number" step="0.01" id="curr-rate" value="100" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl"></div>
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button onclick="closeModal('modal-currency')" class="px-4 py-2 bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">Cancel</button>
+                <button onclick="saveCustomCurrency()" class="px-4 py-2 bg-emerald-600 text-white text-sm font-bold rounded-xl">Save & Sync Rate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Tour Payment Modal -->
+    <div id="modal-tour-pay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 class="text-lg font-extrabold text-indigo-700 mb-1">💵 ටුවර් ගෙවීමක් සටහන් කරන්න</h3>
+            <p id="tp-info" class="text-xs text-slate-600 mb-4"></p>
+            <input type="hidden" id="tp-tour-id">
+            <div class="space-y-3">
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Date</label><input type="date" id="tp-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Amount (LKR)</label><input type="number" step="0.01" id="tp-amount" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Note</label><input type="text" id="tp-note" placeholder="Optional note..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button onclick="closeModal('modal-tour-pay')" class="px-4 py-2 bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">Cancel</button>
+                <button onclick="saveTourPayment()" class="px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl">Save Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Foreign Vault Deposit / Exchange Modal -->
+    <div id="modal-fx" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 id="fx-title" class="text-lg font-extrabold text-amber-700 mb-3">Foreign Currency</h3>
+            <input type="hidden" id="fx-mode" value="DEPOSIT">
+            <input type="hidden" id="fx-edit-id" value="">
+            <div class="space-y-3">
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Date</label><input type="date" id="fx-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Currency</label><select id="fx-curr" onchange="onFxCurrChange()" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl bg-white"></select></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Foreign Amount</label><input type="number" step="0.01" id="fx-amount" oninput="calcFxLkr()" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl"></div>
+                <div id="fx-ex-fields" class="space-y-3 hidden">
+                    <div><label class="block text-xs font-bold text-slate-600 mb-1">Exchange Rate (1 Unit = LKR)</label><input type="number" step="0.01" id="fx-rate" oninput="calcFxLkr()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex justify-between">
+                        <span class="text-xs font-bold text-emerald-800">LKR Received:</span>
+                        <span id="fx-lkr-preview" class="text-sm font-extrabold text-emerald-700">Rs. 0.00</span>
+                    </div>
+                </div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Note</label><input type="text" id="fx-note" placeholder="Bank / Money Changer..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button onclick="closeModal('modal-fx')" class="px-4 py-2 bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">Cancel</button>
+                <button onclick="saveFxAction()" class="px-4 py-2 bg-amber-600 text-white text-sm font-bold rounded-xl">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Loan Given Repayment Modal -->
+    <div id="modal-lg-repay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 class="text-lg font-extrabold text-purple-700 mb-1">🤝 ණය ආපසු ගෙවීම (Add Repayment)</h3>
+            <p id="lgr-info" class="text-xs text-slate-600 mb-4"></p>
+            <input type="hidden" id="lgr-loan-id">
+            <div class="space-y-3">
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Date</label><input type="date" id="lgr-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Amount (LKR)</label><input type="number" step="0.01" id="lgr-amount" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Method</label>
+                    <select id="lgr-method" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                        <option value="Cash">Cash</option><option value="Bank Transfer">Bank Transfer</option><option value="Online">Online</option>
+                    </select>
+                </div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Note</label><input type="text" id="lgr-note" placeholder="Optional note..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button onclick="closeModal('modal-lg-repay')" class="px-4 py-2 bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">Cancel</button>
+                <button onclick="saveLoanGivenRepay()" class="px-4 py-2 bg-purple-600 text-white text-sm font-bold rounded-xl">Save Repayment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. My Loan Installment Modal -->
+    <div id="modal-ml-pay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 class="text-lg font-extrabold text-orange-700 mb-1">🏦 වාරිකය ගෙවන්න (Pay Installment)</h3>
+            <p id="mlp-info" class="text-xs text-slate-600 mb-4"></p>
+            <input type="hidden" id="mlp-loan-id">
+            <div class="space-y-3">
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Payment Date</label><input type="date" id="mlp-date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Amount (LKR)</label><input type="number" step="0.01" id="mlp-amount" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-rose-700 mb-1">ඊළඟ ගෙවීමේ දිනය (Auto +1 Month)</label><input type="date" id="mlp-nextdue" class="w-full px-3 py-2 text-sm font-bold border border-rose-300 rounded-xl"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Note</label><input type="text" id="mlp-note" placeholder="Receipt / Note..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></div>
+            </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button onclick="closeModal('modal-ml-pay')" class="px-4 py-2 bg-slate-200 text-slate-700 text-sm font-bold rounded-xl">Cancel</button>
+                <button onclick="saveMyLoanPayment()" class="px-4 py-2 bg-orange-600 text-white text-sm font-bold rounded-xl">Save Installment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION JAVASCRIPT                                    -->
+    <!-- ========================================================= -->
+    <script>
+        // ==========================================
+        // 1. FIREBASE INITIALIZATION (EXACT CONFIG)
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhr5Gc_N1Azh3jcv0VKJjGkAsXLcJa3xI",
+            authDomain: "tharindu-pro-db.firebaseapp.com",
+            databaseURL: "https://tharindu-pro-db-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "tharindu-pro-db",
+            storageBucket: "tharindu-pro-db.firebasestorage.app",
+            messagingSenderId: "311611204565",
+            appId: "1:311611204565:web:f6ae11bba5ab69dce3935c"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+        const dbRef = db.ref('tharindu_pro_data');
+
+        const ADMIN_PWD = "THARINDU@1234";
+        const CACHE_KEY = "tharindu_cloud_cache_v3";
+        const PENDING_KEY = "tharindu_pending_sync";
+
+        const DEFAULT_CURRENCIES = [
+            { code: 'USD', name: 'US Dollar', symbol: '$', isDefault: true },
+            { code: 'EUR', name: 'Euro', symbol: '€', isDefault: true },
+            { code: 'GBP', name: 'British Pound', symbol: '£', isDefault: true },
+            { code: 'INR', name: 'Indian Rupee', symbol: '₹', isDefault: true },
+            { code: 'JPY', name: 'Japanese Yen', symbol: '¥', isDefault: true }
+        ];
+        const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        // ==========================================
+        // 2. STATE & SAFE NORMALIZATION
+        // ==========================================
+        function getDefaultState() {
+            return {
+                tours: [],
+                ebook: [],
+                withdraws: [],
+                loansGiven: [],
+                myLoans: [],
+                bankDeposits: [],
+                bankPlan: {
+                    bankName: 'මගේ බැංකු පොත (5 Years Plan)',
+                    monthlyAmount: 1000,
+                    totalYears: 5,
+                    dueDay: 5,
+                    startMonth: todayStr().substring(0, 7)
+                },
+                vaultExchanges: [],
+                customCurrencies: [],
+                rates: { USD: 300, EUR: 330, GBP: 385, INR: 3.6, JPY: 2.0 },
+                verifiedMarks: {},
+                deleteLogs: [],
+                lastUpdated: 0
+            };
+        }
+
+        let state = getDefaultState();
+        let currentUser = null;
+        let isConnected = false;
+        let dbListenerAttached = false;
+        let alertsHidden = false;
+        let pendingPwdAction = null;
+        let chartLineInstance = null;
+        let chartGrowthInstance = null;
+
+        function toArr(v) {
+            if (!v) return [];
+            if (Array.isArray(v)) return v.filter(x => x !== null && x !== undefined);
+            if (typeof v === 'object') return Object.values(v).filter(x => x !== null && x !== undefined);
+            return [];
+        }
+        function toObj(v, fallback = {}) {
+            return (v && typeof v === 'object' && !Array.isArray(v)) ? v : fallback;
+        }
+
+        function normalizeState(raw) {
+            const def = getDefaultState();
+            if (!raw || typeof raw !== 'object') return def;
+            return {
+                tours: toArr(raw.tours).map(t => ({ ...t, payments: toArr(t.payments), tips: toObj(t.tips, {}) })),
+                ebook: toArr(raw.ebook),
+                withdraws: toArr(raw.withdraws),
+                loansGiven: toArr(raw.loansGiven).map(l => ({ ...l, payments: toArr(l.payments) })),
+                myLoans: toArr(raw.myLoans).map(l => ({ ...l, payments: toArr(l.payments) })),
+                bankDeposits: toArr(raw.bankDeposits),
+                bankPlan: { ...def.bankPlan, ...toObj(raw.bankPlan, {}) },
+                vaultExchanges: toArr(raw.vaultExchanges),
+                customCurrencies: toArr(raw.customCurrencies),
+                rates: { ...def.rates, ...toObj(raw.rates, {}) },
+                verifiedMarks: toObj(raw.verifiedMarks, {}),
+                deleteLogs: toArr(raw.deleteLogs),
+                lastUpdated: Number(raw.lastUpdated || 0)
+            };
+        }
+
+        function getAllCurrencies() {
+            return [...DEFAULT_CURRENCIES, ...state.customCurrencies];
+        }
+
+        // ==========================================
+        // 3. HELPERS (DATE, FORMAT, TOAST)
+        // ==========================================
+        function fmt(n) {
+            return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function todayStr() {
+            const d = new Date();
+            const p = x => String(x).padStart(2, '0');
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+        }
+        function nowTimestamp() {
+            const d = new Date();
+            const p = x => String(x).padStart(2, '0');
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+        function addOneMonth(dateStr) {
+            const base = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+            const next = new Date(base.getFullYear(), base.getMonth() + 1, base.getDate());
+            const p = x => String(x).padStart(2, '0');
+            return `${next.getFullYear()}-${p(next.getMonth() + 1)}-${p(next.getDate())}`;
+        }
+        function daysDiffFromToday(dateStr) {
+            if (!dateStr) return 999;
+            const t = new Date(todayStr() + 'T00:00:00');
+            const d = new Date(dateStr + 'T00:00:00');
+            return Math.round((d - t) / 86400000);
+        }
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toast-container');
+            const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-indigo-600', warn: 'bg-amber-600' };
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.info} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold pointer-events-auto transition`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+        }
+
+        // ==========================================
+        // 4. FIREBASE AUTHENTICATION & SYNC ENGINE
+        // ==========================================
+        function toggleLoginPassword() {
+            const inp = document.getElementById('login-password');
+            const eye = document.getElementById('eye-icon');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                eye.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>';
+            } else {
+                inp.type = 'password';
+                eye.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
+            }
+        }
+
+        function triggerLoginShake() {
+            const card = document.getElementById('login-card-wrap');
+            if (!card) return;
+            card.classList.remove('animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-shake');
+        }
+
+        async function handleLogin(evt) {
+            evt.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pwd = document.getElementById('login-password').value;
+            const errBox = document.getElementById('login-error');
+            const btn = document.getElementById('btn-login-submit');
+            const spinner = document.getElementById('login-btn-spinner');
+            const btnText = document.getElementById('login-btn-text');
+
+            errBox.classList.add('hidden');
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            btnText.textContent = 'පිවිසෙමින් පවතී... (Signing In)';
+
+            try {
+                await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+                await auth.signInWithEmailAndPassword(email, pwd);
+                showToast('සාර්ථකව පිවිසුණා! (Signed In)', 'success');
+            } catch (err) {
+                let msg = 'පිවිසීම අසාර්ථකයි. කරුණාකර නැවත උත්සාහ කරන්න.';
+                if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = '❌ වැරදි Email හෝ මුරපදයකි! (Invalid Email or Password)';
+                else if (err.code === 'auth/user-not-found') msg = '❌ මෙම ගිණුම Firebase හි ලියාපදිංචි වී නොමැත! (User Not Found)';
+                else if (err.code === 'auth/invalid-email') msg = '❌ වලංගු නොවන Email ලිපිනයකි! (Invalid Email)';
+                else if (err.code === 'auth/network-request-failed') msg = '🌐 අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න! (Network Error)';
+                else if (err.code === 'auth/too-many-requests') msg = '⏳ උත්සාහයන් වැඩියි. මදක් රැඳී නැවත උත්සාහ කරන්න. (Too Many Attempts)';
+                else msg = `❌ ${msg} (${err.code || err.message})`;
+                errBox.textContent = msg;
+                errBox.classList.remove('hidden');
+                triggerLoginShake();
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+                btnText.textContent = '🔐 පිවිසෙන්න • Sign In';
+            }
+        }
+
+        function handleLogout() {
+            if (dbListenerAttached) { dbRef.off(); dbListenerAttached = false; }
+            auth.signOut().then(() => {
+                showToast('පද්ධතියෙන් ඉවත් විය (Logged Out)', 'info');
+            });
+        }
+
+        function updateSyncBadge(status) {
+            const pill = document.getElementById('sync-status-pill');
+            if (status === 'ONLINE') {
+                pill.textContent = '🟢 Online • Cloud Synced';
+                pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+            } else if (status === 'SYNCING') {
+                pill.textContent = '🟡 Syncing...';
+                pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+            } else {
+                const pending = localStorage.getItem(PENDING_KEY) === 'true';
+                pill.textContent = pending ? '🔴 Offline • Local Saved (Pending Sync)' : '🔴 Offline • Local Cache';
+                pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
+            }
+        }
+
+        function saveStateToCloud() {
+            state.lastUpdated = Date.now();
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+
+            if (!currentUser) return;
+            if (!isConnected) {
+                localStorage.setItem(PENDING_KEY, 'true');
+                updateSyncBadge('OFFLINE');
+                return;
+            }
+            updateSyncBadge('SYNCING');
+            dbRef.set(state).then(() => {
+                localStorage.removeItem(PENDING_KEY);
+                updateSyncBadge('ONLINE');
+            }).catch(err => {
+                localStorage.setItem(PENDING_KEY, 'true');
+                updateSyncBadge('OFFLINE');
+                showToast('Cloud Save Error: ' + (err.code || err.message), 'error');
+            });
+        }
+
+        function checkLegacyMigration(isCloudEmpty) {
+            if (!isCloudEmpty) {
+                document.getElementById('migration-banner').classList.add('hidden');
+                return;
+            }
+            const hasLegacy = localStorage.getItem('pro-tours') || localStorage.getItem('pro-withdraws') ||
+                              localStorage.getItem('pro-loans') || localStorage.getItem(CACHE_KEY);
+            if (hasLegacy) {
+                document.getElementById('migration-banner').classList.remove('hidden');
+            }
+        }
+
+        function migrateLegacyDataToCloud() {
+            try {
+                const cached = localStorage.getItem(CACHE_KEY);
+                if (cached) {
+                    state = normalizeState(JSON.parse(cached));
+                } else {
+                    const lt = JSON.parse(localStorage.getItem('pro-tours') || '[]');
+                    const lw = JSON.parse(localStorage.getItem('pro-withdraws') || '[]');
+                    const ll = JSON.parse(localStorage.getItem('pro-loans') || '[]');
+                    const lr = JSON.parse(localStorage.getItem('pro-rates') || 'null');
+                    state.tours = toArr(lt);
+                    state.withdraws = toArr(lw);
+                    state.loansGiven = toArr(ll);
+                    if (lr) state.rates = { ...state.rates, ...lr };
+                }
+                document.getElementById('migration-banner').classList.add('hidden');
+                saveStateToCloud();
+                renderAll();
+                showToast('පැරණි දත්ත සාර්ථකව Cloud වෙත Upload කළා!', 'success');
+            } catch (e) {
+                showToast('Migration failed: ' + e.message, 'error');
+            }
+        }
+
+        function startCloudSync() {
+            // Load local cache immediately for fast render
+            try {
+                const cached = localStorage.getItem(CACHE_KEY);
+                if (cached) state = normalizeState(JSON.parse(cached));
+            } catch (e) {}
+
+            // Monitor Firebase connection status
+            db.ref('.info/connected').on('value', snap => {
+                isConnected = !!snap.val();
+                if (isConnected) {
+                    if (localStorage.getItem(PENDING_KEY) === 'true') {
+                        updateSyncBadge('SYNCING');
+                        dbRef.set(state).then(() => {
+                            localStorage.removeItem(PENDING_KEY);
+                            updateSyncBadge('ONLINE');
+                            showToast('Offline දත්ත ස්වයංක්‍රීයව Cloud වෙත Sync විය!', 'success');
+                        }).catch(() => updateSyncBadge('OFFLINE'));
+                    } else {
+                        updateSyncBadge('ONLINE');
+                    }
+                } else {
+                    updateSyncBadge('OFFLINE');
+                }
+            });
+
+            // Real-time listener on tharindu_pro_data
+            if (!dbListenerAttached) {
+                dbListenerAttached = true;
+                updateSyncBadge('SYNCING');
+                dbRef.on('value', snap => {
+                    const val = snap.val();
+                    if (!val) {
+                        checkLegacyMigration(true);
+                    } else {
+                        document.getElementById('migration-banner').classList.add('hidden');
+                        if (localStorage.getItem(PENDING_KEY) !== 'true') {
+                            state = normalizeState(val);
+                            try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+                        }
+                    }
+                    if (isConnected) updateSyncBadge('ONLINE');
+                    renderRatesBar();
+                    renderTourTipsInputs();
+                    syncBankPlanInputs();
+                    renderAll();
+                }, err => {
+                    showToast('Firebase Permission Error: ' + (err.code || err.message), 'error');
+                    updateSyncBadge('OFFLINE');
+                });
+            }
+        }
+
+        auth.onAuthStateChanged(user => {
+            currentUser = user;
+            const splash = document.getElementById('auth-splash');
+            const gate = document.getElementById('login-gate');
+            const shell = document.getElementById('app-shell');
+
+            if (splash) splash.classList.add('hidden');
+
+            if (user) {
+                if (!gate.classList.contains('hidden')) {
+                    gate.classList.add('login-fade-out');
+                    setTimeout(() => {
+                        gate.classList.add('hidden');
+                        gate.classList.remove('login-fade-out');
+                    }, 420);
+                }
+                shell.classList.remove('hidden');
+                document.getElementById('header-user-email').textContent = user.email || 'User';
+                initAppUI();
+                startCloudSync();
+                fetchLiveRates(false);
+            } else {
+                shell.classList.add('hidden');
+                gate.classList.remove('hidden', 'login-fade-out');
+            }
+        });
+
+        // ==========================================
+        // 5. GLOBAL PERIOD FILTER (2024 - 2070)
+        // ==========================================
+        function initGlobalFilter() {
+            const ySel = document.getElementById('global-year');
+            let opts = `<option value="ALL">සියලුම වසර (All Years)</option>`;
+            for (let y = 2024; y <= 2070; y++) opts += `<option value="${y}">${y}</option>`;
+            ySel.innerHTML = opts;
+            setFilterThisMonth(false);
+        }
+
+        function setFilterThisMonth(shouldRender = true) {
+            const now = new Date();
+            const y = Math.min(2070, Math.max(2024, now.getFullYear()));
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            document.getElementById('global-year').value = String(y);
+            document.getElementById('global-month').value = m;
+            if (shouldRender) onGlobalFilterChange();
+        }
+
+        function setFilterAllData() {
+            document.getElementById('global-year').value = 'ALL';
+            document.getElementById('global-month').value = 'ALL';
+            onGlobalFilterChange();
+        }
+
+        function getFilter() {
+            return {
+                year: document.getElementById('global-year').value,
+                month: document.getElementById('global-month').value
+            };
+        }
+
+        function matchesFilter(dateStr) {
+            const { year, month } = getFilter();
+            if (year === 'ALL' && month === 'ALL') return true;
+            if (!dateStr) return false;
+            if (year !== 'ALL' && dateStr.substring(0, 4) !== year) return false;
+            if (month !== 'ALL' && dateStr.substring(5, 7) !== month) return false;
+            return true;
+        }
+
+        function onGlobalFilterChange() {
+            const { year, month } = getFilter();
+            const pill = document.getElementById('active-period-pill');
+            if (year === 'ALL' && month === 'ALL') pill.textContent = 'සියලුම දත්ත (All Data)';
+            else if (year !== 'ALL' && month === 'ALL') pill.textContent = `${year} සම්පූර්ණ වසර`;
+            else if (year === 'ALL' && month !== 'ALL') pill.textContent = `සියලුම වසර - ${MONTH_SHORT[parseInt(month, 10) - 1]}`;
+            else pill.textContent = `${year} - ${MONTH_SHORT[parseInt(month, 10) - 1]}`;
+            renderAll();
+        }
+
+        // ==========================================
+        // 6. LIVE EXCHANGE RATES & CUSTOM CURRENCIES
+        // ==========================================
+        function renderRatesBar() {
+            const html = getAllCurrencies().map(c => {
+                const val = state.rates[c.code] !== undefined ? state.rates[c.code] : 1;
+                return `<div class="bg-white p-2 rounded-xl border border-amber-200">
+                    <label class="block text-[11px] font-extrabold text-slate-600">${c.code} (${c.symbol})</label>
+                    <input type="number" step="0.01" value="${val}" onchange="updateRate('${c.code}', this.value)"
+                        class="mt-1 w-full font-bold text-slate-800 text-xs sm:text-sm border border-slate-200 rounded-lg px-2 py-1 focus:ring-2 focus:ring-amber-400 outline-none">
+                </div>`;
+            }).join('');
+            document.getElementById('rates-grid').innerHTML = html;
+        }
+
+        function updateRate(code, val) {
+            state.rates[code] = parseFloat(val) || 0;
+            saveStateToCloud();
+            renderAll();
+        }
+
+        async function fetchLiveRates(isManual = false) {
+            const badge = document.getElementById('rate-status-badge');
+            badge.textContent = 'Syncing...';
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/LKR');
+                if (!res.ok) throw new Error('HTTP');
+                const json = await res.json();
+                if (json && json.rates) {
+                    getAllCurrencies().forEach(c => {
+                        if (json.rates[c.code] > 0) {
+                            state.rates[c.code] = parseFloat((1 / json.rates[c.code]).toFixed(2));
+                        }
+                    });
+                    renderRatesBar();
+                    if (currentUser && isConnected) saveStateToCloud();
+                    badge.textContent = `Live: ${nowTimestamp()}`;
+                    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    if (isManual) showToast('Live Exchange Rates යාවත්කාලීන විය!', 'success');
+                }
+            } catch (e) {
+                badge.textContent = 'Offline - Saved Rates';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+                if (isManual) showToast('Offline: Saved rates active.', 'warn');
+            }
+            renderAll();
+        }
+
+        function openAddCurrencyModal() {
+            document.getElementById('curr-preset').value = '';
+            document.getElementById('curr-code').value = '';
+            document.getElementById('curr-name').value = '';
+            document.getElementById('curr-sym').value = '';
+            document.getElementById('curr-rate').value = '100';
+            openModal('modal-currency');
+        }
+        function onCurrencyPreset() {
+            const v = document.getElementById('curr-preset').value;
+            if (!v) return;
+            const [code, name, sym] = v.split('|');
+            document.getElementById('curr-code').value = code;
+            document.getElementById('curr-name').value = name;
+            document.getElementById('curr-sym').value = sym;
+        }
+        function saveCustomCurrency() {
+            const code = document.getElementById('curr-code').value.trim().toUpperCase();
+            const name = document.getElementById('curr-name').value.trim() || code;
+            const symbol = document.getElementById('curr-sym').value.trim() || code;
+            const rate = parseFloat(document.getElementById('curr-rate').value || 100);
+            if (!/^[A-Z]{3}$/.test(code) || code === 'LKR') { showToast('වලංගු 3-letter කේතයක් ඇතුළත් කරන්න.', 'error'); return; }
+            if (getAllCurrencies().some(c => c.code === code)) { showToast(`${code} දැනටමත් ඇත.`, 'warn'); return; }
+            state.customCurrencies.push({ code, name, symbol, isDefault: false });
+            state.rates[code] = rate;
+            saveStateToCloud();
+            closeModal('modal-currency');
+            renderRatesBar();
+            renderTourTipsInputs();
+            fetchLiveRates(false);
+            showToast(`${code} එකතු කරන ලදී!`, 'success');
+        }
+
+        // ==========================================
+        // 7. TABS, MODALS & PASSWORD SAFEGUARD
+        // ==========================================
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const active = b.getAttribute('data-tab') === tabId;
+                b.className = active
+                    ? 'tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-white text-indigo-700 border-t-4 border-indigo-600 shadow-sm'
+                    : 'tab-btn px-3.5 py-3 rounded-t-xl font-bold text-xs sm:text-sm whitespace-nowrap transition bg-slate-200 text-slate-600 hover:bg-slate-300';
+            });
+            if (tabId === 'tab-dash') renderDashboard();
+        }
+        function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function addDeleteLog(moduleType, details, reason = '') {
+            state.deleteLogs.unshift({
+                id: Date.now() + Math.random(),
+                timestamp: nowTimestamp(),
+                userEmail: currentUser ? currentUser.email : 'Unknown',
+                module: moduleType,
+                details,
+                reason: reason || '-'
+            });
+        }
+
+        function requestPasswordAction(type, payload, desc) {
+            pendingPwdAction = { type, payload, desc };
+            document.getElementById('pwd-desc').textContent = desc;
+            document.getElementById('pwd-input').value = '';
+            document.getElementById('pwd-reason').value = '';
+            openModal('modal-password');
+            setTimeout(() => document.getElementById('pwd-input').focus(), 100);
+        }
+
+        function confirmPasswordAction() {
+            if (document.getElementById('pwd-input').value !== ADMIN_PWD) {
+                showToast('වැරදි මුරපදයකි! (Wrong Password)', 'error');
+                return;
+            }
+            const reason = document.getElementById('pwd-reason').value.trim();
+            const { type, payload } = pendingPwdAction || {};
+
+            if (type === 'RESET_SYSTEM') {
+                const logs = state.deleteLogs;
+                state = getDefaultState();
+                state.deleteLogs = logs;
+                addDeleteLog('SYSTEM_RESET', 'Reset entire database', reason);
+            } else if (type === 'DEL_EBOOK') {
+                const x = state.ebook.find(i => i.id === payload);
+                if (x) { state.ebook = state.ebook.filter(i => i.id !== payload); addDeleteLog('E-BOOK', `Deleted ${x.type}: ${x.desc} (Rs.${fmt(x.amount)})`, reason); }
+            } else if (type === 'DEL_TOUR') {
+                const x = state.tours.find(i => i.id === payload);
+                if (x) { state.tours = state.tours.filter(i => i.id !== payload); addDeleteLog('TOUR', `Deleted Tour: ${x.name}`, reason); }
+            } else if (type === 'DEL_CURRENCY') {
+                state.customCurrencies = state.customCurrencies.filter(c => c.code !== payload);
+                addDeleteLog('CURRENCY', `Removed custom currency: ${payload}`, reason);
+                renderRatesBar(); renderTourTipsInputs();
+            } else if (type === 'DEL_FX') {
+                const x = state.vaultExchanges.find(i => i.id === payload);
+                if (x) { state.vaultExchanges = state.vaultExchanges.filter(i => i.id !== payload); addDeleteLog('VAULT', `Deleted ${x.type}: ${x.amount} ${x.currency}`, reason); }
+            } else if (type === 'DEL_WITHDRAW') {
+                const x = state.withdraws.find(i => i.id === payload);
+                if (x) { state.withdraws = state.withdraws.filter(i => i.id !== payload); addDeleteLog('WITHDRAWAL', `Deleted: ${x.reason} (Rs.${fmt(x.amount)})`, reason); }
+            } else if (type === 'DEL_LOAN_GIVEN') {
+                const x = state.loansGiven.find(i => i.id === payload);
+                if (x) { state.loansGiven = state.loansGiven.filter(i => i.id !== payload); addDeleteLog('LOAN_GIVEN', `Deleted Loan to ${x.name} (Rs.${fmt(x.amount)})`, reason); }
+            } else if (type === 'DEL_LG_REPAY') {
+                const l = state.loansGiven.find(i => i.id === payload.loanId);
+                if (l && l.payments[payload.idx]) {
+                    const p = l.payments[payload.idx];
+                    l.payments.splice(payload.idx, 1);
+                    addDeleteLog('LOAN_REPAY', `Deleted Repayment from ${l.name} (Rs.${fmt(p.amount)})`, reason);
+                }
+            } else if (type === 'DEL_MY_LOAN') {
+                const x = state.myLoans.find(i => i.id === payload);
+                if (x) { state.myLoans = state.myLoans.filter(i => i.id !== payload); addDeleteLog('MY_LOAN', `Deleted My Loan: ${x.lender} (Rs.${fmt(x.totalAmount)})`, reason); }
+            } else if (type === 'DEL_BANK_DEP') {
+                const x = state.bankDeposits.find(i => i.id === payload);
+                if (x) { state.bankDeposits = state.bankDeposits.filter(i => i.id !== payload); addDeleteLog('BANK_BOOK', `Deleted Deposit ${x.forMonth} (Rs.${fmt(x.amount)})`, reason); }
+            }
+
+            closeModal('modal-password');
+            pendingPwdAction = null;
+            saveStateToCloud();
+            renderAll();
+            showToast('මකා දමන ලදී (Deleted & Logged)', 'info');
+        }
+
+        // ==========================================
+        // 8. CORE CALCULATIONS & UNIFIED LEDGER
+        // ==========================================
+        function getTourTotalPaid(t) {
+            return Number(t.paid || 0) + toArr(t.payments).reduce((s, p) => s + Number(p.amount || 0), 0);
+        }
+        function getTourIncomeVal(t) {
+            return Number(t.tourIncome !== undefined ? t.tourIncome : (t.biz || 0));
+        }
+        function getTourTipsLkr(t) {
+            const tips = toObj(t.tips, {});
+            let total = Number(tips.lkr || 0);
+            getAllCurrencies().forEach(c => {
+                const amt = Number(tips[c.code.toLowerCase()] || tips[c.code] || 0);
+                total += amt * Number(state.rates[c.code] || 0);
+            });
+            return total;
+        }
+        function getVaultSummary() {
+            const rec = {}, ex = {};
+            getAllCurrencies().forEach(c => { rec[c.code] = 0; ex[c.code] = 0; });
+            state.tours.forEach(t => {
+                const tips = toObj(t.tips, {});
+                getAllCurrencies().forEach(c => {
+                    rec[c.code] += Number(tips[c.code.toLowerCase()] || tips[c.code] || 0);
+                });
+            });
+            state.vaultExchanges.forEach(fx => {
+                if (rec[fx.currency] === undefined) return;
+                if (fx.type === 'DEPOSIT') rec[fx.currency] += Number(fx.amount || 0);
+                else if (fx.type === 'EXCHANGE') ex[fx.currency] += Number(fx.amount || 0);
+            });
+            let totalLiveLkr = 0;
+            const summary = {};
+            getAllCurrencies().forEach(c => {
+                const held = rec[c.code] - ex[c.code];
+                const rate = Number(state.rates[c.code] || 0);
+                const liveLkr = held * rate;
+                totalLiveLkr += liveLkr;
+                summary[c.code] = { ...c, received: rec[c.code], exchanged: ex[c.code], held, rate, liveLkr };
+            });
+            return { summary, totalLiveLkr };
+        }
+
+        function buildUnifiedLedger() {
+            const rows = [];
+            state.ebook.forEach(e => {
+                rows.push({
+                    key: `eb_${e.id}`, date: e.date || '', source: e.category || 'Direct',
+                    desc: `${e.desc || ''} (${e.method || 'Cash'})`,
+                    income: e.type === 'INCOME' ? Number(e.amount || 0) : 0,
+                    expense: e.type === 'EXPENSE' ? Number(e.amount || 0) : 0,
+                    directId: e.id
+                });
+            });
+            state.tours.forEach(t => {
+                if (Number(t.paid || 0) > 0) rows.push({ key: `tp_${t.id}`, date: t.start || '', source: 'Tour Paid', desc: `Tour: ${t.name}`, income: Number(t.paid), expense: 0 });
+                toArr(t.payments).forEach((p, idx) => rows.push({ key: `tps_${t.id}_${idx}`, date: p.date || t.start || '', source: 'Tour Paid', desc: `Tour: ${t.name} (${p.note || 'Pay'})`, income: Number(p.amount || 0), expense: 0 }));
+                if (Number(t.exp || 0) > 0) rows.push({ key: `te_${t.id}`, date: t.start || '', source: 'Tour Expense', desc: `Tour Exp: ${t.name}`, income: 0, expense: Number(t.exp) });
+                if (Number(t.tips?.lkr || 0) > 0) rows.push({ key: `tlkr_${t.id}`, date: t.start || '', source: 'LKR Tip', desc: `LKR Tip: ${t.name}`, income: Number(t.tips.lkr), expense: 0 });
+            });
+            state.vaultExchanges.forEach(fx => {
+                if (fx.type === 'EXCHANGE') rows.push({ key: `fx_${fx.id}`, date: fx.date || '', source: 'FX Exchange', desc: `Exchanged ${fx.amount} ${fx.currency} @ ${fx.rate}`, income: Number(fx.lkrAmount || 0), expense: 0 });
+            });
+            state.withdraws.forEach(w => {
+                rows.push({ key: `wd_${w.id}`, date: w.date || '', source: 'Withdrawal', desc: w.reason || 'Withdrawal', income: 0, expense: Number(w.amount || 0) });
+            });
+            state.loansGiven.forEach(l => {
+                rows.push({ key: `lg_${l.id}`, date: l.date || '', source: 'Loan Given', desc: `Loan Given: ${l.name}`, income: 0, expense: Number(l.amount || 0) });
+                toArr(l.payments).forEach((p, idx) => rows.push({ key: `lgr_${l.id}_${idx}`, date: p.date || l.date || '', source: 'Loan Repaid', desc: `Repayment: ${l.name}`, income: Number(p.amount || 0), expense: 0 }));
+            });
+            state.myLoans.forEach(l => {
+                toArr(l.payments).forEach((p, idx) => rows.push({ key: `mlp_${l.id}_${idx}`, date: p.date || '', source: 'My Loan Pay', desc: `Installment: ${l.lender}`, income: 0, expense: Number(p.amount || 0) }));
+            });
+            state.bankDeposits.forEach(d => {
+                rows.push({ key: `bd_${d.id}`, date: d.date || '', source: 'Bank Book', desc: `Bank Deposit (${d.forMonth}) ${d.note || ''}`, income: 0, expense: Number(d.amount || 0) });
+            });
+
+            rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            let bal = 0;
+            rows.forEach(r => { bal += r.income - r.expense; r.runningBalance = bal; });
+            return rows.reverse();
+        }
+
+        // ==========================================
+        // 9. NOTIFICATIONS (MY LOANS + BANK BOOK)
+        // ==========================================
+        function getActiveAlerts() {
+            const alerts = [];
+            state.myLoans.forEach(l => {
+                const paid = toArr(l.payments).reduce((s, p) => s + Number(p.amount || 0), 0);
+                if (paid >= Number(l.totalAmount || 0)) return;
+                const diff = daysDiffFromToday(l.nextDueDate);
+                const remDays = Number(l.reminderDays || 5);
+                if (diff <= remDays) {
+                    alerts.push({
+                        kind: 'MY_LOAN', id: l.id,
+                        title: `🏦 ${l.lender}`,
+                        detail: `වාරිකය: Rs. ${fmt(l.monthlyInstallment)} • දිනය: ${l.nextDueDate}`,
+                        status: diff < 0 ? `දින ${Math.abs(diff)} පමා වී ඇත` : (diff === 0 ? 'අද ගෙවිය යුතුයි' : `දින ${diff} කින්`),
+                        urgent: diff <= 0
+                    });
+                }
+            });
+
+            const curMonth = todayStr().substring(0, 7);
+            const curDay = new Date().getDate();
+            const dueDay = Number(state.bankPlan.dueDay || 5);
+            const paidThisMonth = state.bankDeposits.some(d => d.forMonth === curMonth);
+            if (!paidThisMonth && curDay >= (dueDay - 3)) {
+                alerts.push({
+                    kind: 'BANK_BOOK',
+                    title: `📘 ${state.bankPlan.bankName}`,
+                    detail: `${curMonth} මාසයේ තැන්පතුව: Rs. ${fmt(state.bankPlan.monthlyAmount)} (Due Day: ${dueDay})`,
+                    status: curDay > dueDay ? 'පමා වී ඇත' : 'තැන්පත් කරන්න',
+                    urgent: curDay >= dueDay
+                });
+            }
+            return alerts;
+        }
+
+        function renderAlerts() {
+            const alerts = getActiveAlerts();
+            const badge = document.getElementById('bell-badge');
+            const banner = document.getElementById('dash-alerts-banner');
+            const list = document.getElementById('dash-alerts-list');
+
+            if (alerts.length > 0) {
+                badge.textContent = alerts.length;
+                badge.classList.remove('hidden');
+                if (!alertsHidden) banner.classList.remove('hidden');
+                else banner.classList.add('hidden');
+
+                list.innerHTML = alerts.map(a => `<div class="bg-white border ${a.urgent ? 'border-rose-400' : 'border-amber-300'} rounded-xl p-3 shadow-sm flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <p class="font-extrabold text-xs sm:text-sm text-slate-800">${a.title}</p>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.urgent ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'}">${a.status}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">${a.detail}</p>
+                    </div>
+                    <div class="flex justify-end">
+                        ${a.kind === 'MY_LOAN'
+                            ? `<button onclick="openMyLoanPayModal(${a.id})" class="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg">+ ගෙවීම සටහන් කරන්න</button>`
+                            : `<button onclick="quickDepositCurrentMonth()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg">+ රු. ${fmt(state.bankPlan.monthlyAmount)} තැන්පත් කරන්න</button>`}
+                    </div>
+                </div>`).join('');
+            } else {
+                badge.classList.add('hidden');
+                banner.classList.add('hidden');
+            }
+        }
+        function toggleNotificationDrawer() { alertsHidden = !alertsHidden; renderAlerts(); openTab('tab-dash'); }
+
+        // ==========================================
+        // 10. TAB 1: DASHBOARD & CHART.JS
+        // ==========================================
+        function renderDashboard() {
+            const ledger = buildUnifiedLedger();
+            const cash = ledger.length > 0 ? ledger[0].runningBalance : 0;
+            const { totalLiveLkr } = getVaultSummary();
+
+            let pInc = 0, pExp = 0;
+            state.tours.forEach(t => { if (matchesFilter(t.start)) { pInc += Number(t.bata || 0) + getTourIncomeVal(t) + getTourTipsLkr(t); pExp += Number(t.exp || 0); } });
+            state.ebook.forEach(e => { if (matchesFilter(e.date)) { if (e.type === 'INCOME') pInc += Number(e.amount || 0); else pExp += Number(e.amount || 0); } });
+            state.withdraws.forEach(w => { if (matchesFilter(w.date)) pExp += Number(w.amount || 0); });
+            state.myLoans.forEach(l => toArr(l.payments).forEach(p => { if (matchesFilter(p.date)) pExp += Number(p.amount || 0); }));
+
+            let pendingTours = 0;
+            state.tours.forEach(t => { pendingTours += (Number(t.bata || 0) + getTourIncomeVal(t)) - Number(t.exp || 0) - getTourTotalPaid(t); });
+            let loansGivenRem = 0;
+            state.loansGiven.forEach(l => { const p = toArr(l.payments).reduce((s, x) => s + Number(x.amount || 0), 0); loansGivenRem += Math.max(0, Number(l.amount || 0) - p); });
+            let myLoansRem = 0;
+            state.myLoans.forEach(l => { const p = toArr(l.payments).reduce((s, x) => s + Number(x.amount || 0), 0); myLoansRem += Math.max(0, Number(l.totalAmount || 0) - p); });
+            const bankSaved = state.bankDeposits.reduce((s, d) => s + Number(d.amount || 0), 0);
+            const bankTarget = Number(state.bankPlan.monthlyAmount || 1000) * Number(state.bankPlan.totalYears || 5) * 12;
+
+            document.getElementById('kpi-cash').textContent = `Rs. ${fmt(cash)}`;
+            document.getElementById('kpi-foreign').textContent = `Rs. ${fmt(totalLiveLkr)}`;
+            document.getElementById('kpi-income').textContent = `Rs. ${fmt(pInc)}`;
+            document.getElementById('kpi-expense').textContent = `Rs. ${fmt(pExp)}`;
+            document.getElementById('kpi-net').textContent = `Rs. ${fmt(pInc - pExp)}`;
+            document.getElementById('kpi-pending').textContent = `Rs. ${fmt(pendingTours)}`;
+            document.getElementById('kpi-loans-given').textContent = `Rs. ${fmt(loansGivenRem)}`;
+            document.getElementById('kpi-my-loans').textContent = `Rs. ${fmt(myLoansRem)}`;
+            document.getElementById('kpi-bankbook').textContent = `Rs. ${fmt(bankSaved)}`;
+            document.getElementById('kpi-bankbook-target').textContent = `Target: Rs. ${fmt(bankTarget)}`;
+
+            renderDashboardCharts();
+        }
+
+        function renderDashboardCharts() {
+            const { year } = getFilter();
+            const chartYear = year === 'ALL' ? String(new Date().getFullYear()) : year;
+            document.getElementById('chart1-sub').textContent = `${chartYear} වසරේ මාසික ආදායම්, වියදම් සහ ශුද්ධ ලාභය`;
+
+            const incArr = Array(12).fill(0);
+            const expArr = Array(12).fill(0);
+            const getM = ds => (ds && ds.substring(0, 4) === chartYear) ? parseInt(ds.substring(5, 7), 10) - 1 : -1;
+
+            state.tours.forEach(t => { const m = getM(t.start); if (m >= 0) { incArr[m] += Number(t.bata || 0) + getTourIncomeVal(t) + getTourTipsLkr(t); expArr[m] += Number(t.exp || 0); } });
+            state.ebook.forEach(e => { const m = getM(e.date); if (m >= 0) { if (e.type === 'INCOME') incArr[m] += Number(e.amount || 0); else expArr[m] += Number(e.amount || 0); } });
+            state.withdraws.forEach(w => { const m = getM(w.date); if (m >= 0) expArr[m] += Number(w.amount || 0); });
+            state.myLoans.forEach(l => toArr(l.payments).forEach(p => { const m = getM(p.date); if (m >= 0) expArr[m] += Number(p.amount || 0); }));
+
+            const netArr = incArr.map((v, i) => v - expArr[i]);
+            let cum = 0;
+            const cumArr = netArr.map(v => { cum += v; return cum; });
+
+            if (chartLineInstance) chartLineInstance.destroy();
+            chartLineInstance = new Chart(document.getElementById('chart-monthly-line'), {
+                type: 'line',
+                data: {
+                    labels: MONTH_SHORT,
+                    datasets: [
+                        { label: 'ආදායම (Income)', data: incArr, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', tension: 0.3, borderWidth: 2.5 },
+                        { label: 'වියදම (Expense)', data: expArr, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.1)', tension: 0.3, borderWidth: 2.5 },
+                        { label: 'ශුද්ධ ලාභය (Net)', data: netArr, borderColor: '#4f46e5', borderDash: [5, 5], tension: 0.3, borderWidth: 2 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            if (chartGrowthInstance) chartGrowthInstance.destroy();
+            chartGrowthInstance = new Chart(document.getElementById('chart-growth'), {
+                type: 'bar',
+                data: {
+                    labels: MONTH_SHORT,
+                    datasets: [
+                        { type: 'line', label: 'සමුච්චිත වර්ධනය (Cumulative)', data: cumArr, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.15)', fill: true, tension: 0.3, borderWidth: 2.5 },
+                        { type: 'bar', label: 'මාසික ශුද්ධ ඉතිරිය', data: netArr, backgroundColor: netArr.map(v => v >= 0 ? 'rgba(16,185,129,0.75)' : 'rgba(239,68,68,0.75)'), borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        // ==========================================
+        // 11. TAB 2: MASTER E-BOOK
+        // ==========================================
+        function saveEbookEntry() {
+            const editId = document.getElementById('eb-edit-id').value;
+            const date = document.getElementById('eb-date').value || todayStr();
+            const type = document.getElementById('eb-type').value;
+            const category = document.getElementById('eb-cat').value;
+            const amount = parseFloat(document.getElementById('eb-amount').value || 0);
+            const method = document.getElementById('eb-method').value;
+            const desc = document.getElementById('eb-desc').value.trim() || category;
+            if (amount <= 0) { showToast('වලංගු මුදලක් ඇතුළත් කරන්න.', 'error'); return; }
+
+            if (editId) {
+                const idx = state.ebook.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.ebook[idx] = { ...state.ebook[idx], date, type, category, amount, method, desc };
+            } else {
+                state.ebook.unshift({ id: Date.now(), date, type, category, amount, method, desc });
+            }
+            resetEbookForm(); saveStateToCloud(); renderAll();
+            showToast('E-Book සටහන සුරැකුණි!', 'success');
+        }
+        function editEbookEntry(id) {
+            const e = state.ebook.find(x => x.id === id);
+            if (!e) return;
+            document.getElementById('eb-edit-id').value = e.id;
+            document.getElementById('eb-date').value = e.date;
+            document.getElementById('eb-type').value = e.type;
+            document.getElementById('eb-cat').value = e.category;
+            document.getElementById('eb-amount').value = e.amount;
+            document.getElementById('eb-method').value = e.method || 'Cash';
+            document.getElementById('eb-desc').value = e.desc;
+            document.getElementById('eb-form-title').textContent = '✏️ Editing E-Book Entry';
+            document.getElementById('btn-save-eb').textContent = '💾 Update Entry';
+            document.getElementById('btn-cancel-eb').classList.remove('hidden');
+        }
+        function resetEbookForm() {
+            document.getElementById('eb-edit-id').value = '';
+            document.getElementById('eb-date').value = todayStr();
+            document.getElementById('eb-amount').value = '';
+            document.getElementById('eb-desc').value = '';
+            document.getElementById('eb-form-title').textContent = '📖 E-Book නව සටහනක් (Direct Income / Expense)';
+            document.getElementById('btn-save-eb').textContent = '+ E-Book වෙත සුරකින්න';
+            document.getElementById('btn-cancel-eb').classList.add('hidden');
+        }
+        function toggleVerifyMark(key) {
+            if (state.verifiedMarks[key]) delete state.verifiedMarks[key];
+            else state.verifiedMarks[key] = true;
+            saveStateToCloud(); renderEbook();
+        }
+        function renderEbook() {
+            const q = document.getElementById('eb-search').value.trim().toLowerCase();
+            const ft = document.getElementById('eb-filter-type').value;
+            const fm = document.getElementById('eb-filter-mark').value;
+
+            const rows = buildUnifiedLedger().filter(r => {
+                if (!matchesFilter(r.date)) return false;
+                if (ft === 'INCOME' && r.income <= 0) return false;
+                if (ft === 'EXPENSE' && r.expense <= 0) return false;
+                const m = !!state.verifiedMarks[r.key];
+                if (fm === 'MARKED' && !m) return false;
+                if (fm === 'UNMARKED' && m) return false;
+                if (q && !`${r.source} ${r.desc} ${r.date}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            let sIn = 0, sOut = 0;
+            const html = rows.map(r => {
+                sIn += r.income; sOut += r.expense;
+                const m = !!state.verifiedMarks[r.key];
+                const act = r.directId
+                    ? `<button onclick="editEbookEntry(${r.directId})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
+                       <button onclick="requestPasswordAction('DEL_EBOOK', ${r.directId}, 'Delete E-Book entry?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>`
+                    : `<span class="text-[10px] text-slate-400">Auto</span>`;
+                return `<tr class="${m ? 'bg-emerald-50' : ''}">
+                    <td class="p-2.5 text-center"><button onclick="toggleVerifyMark('${r.key}')" class="w-6 h-6 rounded-lg font-bold text-xs ${m ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-400'}">${m ? '✓' : ''}</button></td>
+                    <td class="p-2.5 whitespace-nowrap">${r.date}</td>
+                    <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.income > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.source}</span></td>
+                    <td class="p-2.5">${r.desc}</td>
+                    <td class="p-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">${r.income > 0 ? '+' + fmt(r.income) : '-'}</td>
+                    <td class="p-2.5 text-right font-bold text-rose-600 whitespace-nowrap">${r.expense > 0 ? '-' + fmt(r.expense) : '-'}</td>
+                    <td class="p-2.5 text-right font-extrabold whitespace-nowrap">${fmt(r.runningBalance)}</td>
+                    <td class="p-2.5 text-center whitespace-nowrap no-print">${act}</td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('ebook-body').innerHTML = html || `<tr><td colspan="8" class="p-6 text-center text-slate-400">සටහන් නොමැත.</td></tr>`;
+            document.getElementById('eb-sum-in').textContent = `Rs. ${fmt(sIn)}`;
+            document.getElementById('eb-sum-out').textContent = `Rs. ${fmt(sOut)}`;
+            document.getElementById('eb-sum-net').textContent = `Rs. ${fmt(sIn - sOut)}`;
+        }
+        function exportEbookCSV() {
+            const rows = buildUnifiedLedger().filter(r => matchesFilter(r.date));
+            let csv = 'Verified,Date,Source,Description,Income,Expense,Balance\n';
+            rows.forEach(r => csv += `${state.verifiedMarks[r.key] ? 'YES' : 'NO'},${r.date},"${r.source}","${(r.desc || '').replace(/"/g, '""')}",${r.income.toFixed(2)},${r.expense.toFixed(2)},${r.runningBalance.toFixed(2)}\n`);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `Tharindu_EBook_${todayStr()}.csv`; a.click();
+        }
+
+        // ==========================================
+        // 12. TAB 3: TOURS
+        // ==========================================
+        function renderTourTipsInputs() {
+            let html = getAllCurrencies().map(c => `<div>
+                <label class="block text-[11px] font-bold text-slate-600">${c.code} (${c.symbol})</label>
+                <input type="number" step="0.01" id="t-tip-${c.code}" value="0" class="w-full px-2.5 py-1.5 text-sm border border-amber-300 rounded-lg bg-white">
+            </div>`).join('');
+            html += `<div><label class="block text-[11px] font-bold text-emerald-700">LKR Tip</label><input type="number" step="0.01" id="t-tip-LKR" value="0" class="w-full px-2.5 py-1.5 text-sm border border-emerald-300 rounded-lg bg-white"></div>`;
+            document.getElementById('tour-tips-inputs').innerHTML = html;
+        }
+        function calcTourBata() {
+            const s = document.getElementById('t-start').value;
+            const e = document.getElementById('t-end').value;
+            let days = 1;
+            if (s && e) { const d = Math.ceil((new Date(e) - new Date(s)) / 86400000) + 1; if (d > 0) days = d; }
+            const daily = parseFloat(document.getElementById('t-daily-bata').value || 0);
+            document.getElementById('t-days').value = days;
+            document.getElementById('t-bata').value = (daily * days).toFixed(2);
+        }
+        function saveTour() {
+            const editId = document.getElementById('t-edit-id').value;
+            const name = document.getElementById('t-name').value.trim();
+            if (!name) { showToast('Tour Name ඇතුළත් කරන්න.', 'error'); return; }
+            calcTourBata();
+            const tips = { lkr: parseFloat(document.getElementById('t-tip-LKR')?.value || 0) };
+            getAllCurrencies().forEach(c => { tips[c.code.toLowerCase()] = parseFloat(document.getElementById(`t-tip-${c.code}`)?.value || 0); });
+
+            const obj = {
+                start: document.getElementById('t-start').value,
+                end: document.getElementById('t-end').value,
+                days: parseInt(document.getElementById('t-days').value || '1', 10),
+                dailyBata: parseFloat(document.getElementById('t-daily-bata').value || 0),
+                bata: parseFloat(document.getElementById('t-bata').value || 0),
+                tourIncome: parseFloat(document.getElementById('t-income').value || 0),
+                exp: parseFloat(document.getElementById('t-exp').value || 0),
+                paid: parseFloat(document.getElementById('t-paid').value || 0),
+                notes: document.getElementById('t-notes').value.trim(),
+                name, tips
+            };
+            if (editId) {
+                const idx = state.tours.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.tours[idx] = { ...state.tours[idx], ...obj };
+            } else {
+                state.tours.unshift({ id: Date.now(), payments: [], ...obj });
+            }
+            resetTourForm(); saveStateToCloud(); renderAll();
+            showToast('Tour සුරැකුණි!', 'success');
+        }
+        function editTour(id) {
+            const t = state.tours.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('t-edit-id').value = t.id;
+            document.getElementById('t-start').value = t.start || '';
+            document.getElementById('t-end').value = t.end || '';
+            document.getElementById('t-name').value = t.name || '';
+            const days = t.days || 1;
+            const daily = t.dailyBata !== undefined ? t.dailyBata : (Number(t.bata || 0) / days);
+            document.getElementById('t-daily-bata').value = Number(daily).toFixed(2);
+            document.getElementById('t-income').value = getTourIncomeVal(t);
+            document.getElementById('t-exp').value = t.exp || 0;
+            document.getElementById('t-paid').value = t.paid || 0;
+            document.getElementById('t-notes').value = t.notes || '';
+            calcTourBata();
+            if (document.getElementById('t-tip-LKR')) document.getElementById('t-tip-LKR').value = t.tips?.lkr || 0;
+            getAllCurrencies().forEach(c => { const el = document.getElementById(`t-tip-${c.code}`); if (el) el.value = t.tips?.[c.code.toLowerCase()] || 0; });
+            document.getElementById('tour-form-title').textContent = `✏️ Editing Tour: ${t.name}`;
+            document.getElementById('btn-save-tour').textContent = '💾 Update Tour';
+            document.getElementById('btn-cancel-tour').classList.remove('hidden');
+        }
+        function resetTourForm() {
+            document.getElementById('t-edit-id').value = '';
+            document.getElementById('t-start').value = todayStr();
+            document.getElementById('t-end').value = todayStr();
+            document.getElementById('t-name').value = '';
+            document.getElementById('t-notes').value = '';
+            ['t-daily-bata', 't-income', 't-exp', 't-paid'].forEach(id => document.getElementById(id).value = '0');
+            if (document.getElementById('t-tip-LKR')) document.getElementById('t-tip-LKR').value = '0';
+            getAllCurrencies().forEach(c => { const el = document.getElementById(`t-tip-${c.code}`); if (el) el.value = '0'; });
+            calcTourBata();
+            document.getElementById('tour-form-title').textContent = '🚐 නව ටුවර් එකක් ඇතුළත් කරන්න (Add New Tour)';
+            document.getElementById('btn-save-tour').textContent = '💾 Save Tour';
+            document.getElementById('btn-cancel-tour').classList.add('hidden');
+        }
+        function openTourPayModal(id) {
+            const t = state.tours.find(x => x.id === id);
+            if (!t) return;
+            const bal = (Number(t.bata || 0) + getTourIncomeVal(t)) - Number(t.exp || 0) - getTourTotalPaid(t);
+            document.getElementById('tp-tour-id').value = id;
+            document.getElementById('tp-info').textContent = `Tour: ${t.name} | Pending: Rs. ${fmt(bal)}`;
+            document.getElementById('tp-date').value = todayStr();
+            document.getElementById('tp-amount').value = Math.max(0, bal).toFixed(2);
+            document.getElementById('tp-note').value = '';
+            openModal('modal-tour-pay');
+        }
+        function saveTourPayment() {
+            const id = Number(document.getElementById('tp-tour-id').value);
+            const t = state.tours.find(x => x.id === id);
+            const amount = parseFloat(document.getElementById('tp-amount').value || 0);
+            if (!t || amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+            if (!Array.isArray(t.payments)) t.payments = [];
+            t.payments.push({ date: document.getElementById('tp-date').value || todayStr(), amount, note: document.getElementById('tp-note').value.trim() });
+            saveStateToCloud(); closeModal('modal-tour-pay'); renderAll();
+            showToast('Tour payment saved!', 'success');
+        }
+        function renderTours() {
+            const list = state.tours.filter(t => matchesFilter(t.start));
+            let tB = 0, tI = 0, tE = 0, tP = 0, tBal = 0;
+            const html = list.map(t => {
+                const inc = getTourIncomeVal(t);
+                const paid = getTourTotalPaid(t);
+                const bal = (Number(t.bata || 0) + inc) - Number(t.exp || 0) - paid;
+                tB += Number(t.bata || 0); tI += inc; tE += Number(t.exp || 0); tP += paid; tBal += bal;
+                const tipsArr = [];
+                getAllCurrencies().forEach(c => { const v = Number(t.tips?.[c.code.toLowerCase()] || 0); if (v > 0) tipsArr.push(`${v} ${c.code}`); });
+                if (Number(t.tips?.lkr || 0) > 0) tipsArr.push(`Rs.${t.tips.lkr}`);
+                return `<tr class="hover:bg-slate-50">
+                    <td class="p-2.5 whitespace-nowrap">${t.start || '-'}</td>
+                    <td class="p-2.5 whitespace-nowrap">${t.end || '-'}</td>
+                    <td class="p-2.5 text-center font-bold">${t.days || 1}</td>
+                    <td class="p-2.5"><div class="font-bold">${t.name}</div><div class="text-[11px] text-slate-500">${t.notes || ''}</div></td>
+                    <td class="p-2.5 text-right whitespace-nowrap"><div class="text-[11px] text-slate-500">${fmt(t.dailyBata || 0)}/d</div><div class="font-bold text-emerald-700">${fmt(t.bata)}</div></td>
+                    <td class="p-2.5 text-right font-bold text-blue-700 whitespace-nowrap">${fmt(inc)}</td>
+                    <td class="p-2.5 text-right text-rose-600 whitespace-nowrap">${fmt(t.exp)}</td>
+                    <td class="p-2.5 text-right font-bold whitespace-nowrap">${fmt(paid)}</td>
+                    <td class="p-2.5 text-right font-extrabold ${bal > 0 ? 'text-rose-600' : 'text-emerald-600'} whitespace-nowrap">${fmt(bal)}</td>
+                    <td class="p-2.5 text-xs text-amber-800">${tipsArr.join(', ') || '-'}</td>
+                    <td class="p-2.5 text-center whitespace-nowrap no-print">
+                        <div class="flex justify-center gap-1">
+                            ${bal > 0 ? `<button onclick="openTourPayModal(${t.id})" class="px-2 py-1 bg-emerald-600 text-white rounded text-[11px] font-bold">+ Pay</button>` : ''}
+                            <button onclick="editTour(${t.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">✏️</button>
+                            <button onclick="requestPasswordAction('DEL_TOUR', ${t.id}, 'Delete Tour: ${t.name.replace(/'/g, '')}?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-[11px] font-bold">🗑️</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+            document.getElementById('tours-body').innerHTML = html || `<tr><td colspan="11" class="p-6 text-center text-slate-400">ටුවර්ස් නොමැත.</td></tr>`;
+            document.getElementById('tours-foot').innerHTML = `<tr><td colspan="4" class="p-2.5 text-right">TOTALS</td><td class="p-2.5 text-right">${fmt(tB)}</td><td class="p-2.5 text-right">${fmt(tI)}</td><td class="p-2.5 text-right text-rose-600">${fmt(tE)}</td><td class="p-2.5 text-right">${fmt(tP)}</td><td class="p-2.5 text-right">${fmt(tBal)}</td><td colspan="2"></td></tr>`;
+        }
+
+        // ==========================================
+        // 13. TAB 4: FOREIGN VAULT
+        // ==========================================
+        function openFxModal(mode, editId = null) {
+            const sel = document.getElementById('fx-curr');
+            sel.innerHTML = getAllCurrencies().map(c => `<option value="${c.code}">${c.code} (${c.symbol})</option>`).join('');
+            document.getElementById('fx-mode').value = mode;
+            document.getElementById('fx-edit-id').value = editId || '';
+            document.getElementById('fx-date').value = todayStr();
+            document.getElementById('fx-amount').value = '';
+            document.getElementById('fx-note').value = '';
+            if (editId) {
+                const fx = state.vaultExchanges.find(x => x.id === editId);
+                if (fx) {
+                    mode = fx.type; document.getElementById('fx-mode').value = mode;
+                    document.getElementById('fx-date').value = fx.date; sel.value = fx.currency;
+                    document.getElementById('fx-amount').value = fx.amount; document.getElementById('fx-rate').value = fx.rate || 0;
+                    document.getElementById('fx-note').value = fx.note || '';
+                }
+            }
+            const exBox = document.getElementById('fx-ex-fields');
+            if (mode === 'EXCHANGE') {
+                document.getElementById('fx-title').textContent = '💱 LKR වලට මාරු කරන්න (Exchange)';
+                exBox.classList.remove('hidden');
+                if (!editId) onFxCurrChange(); else calcFxLkr();
+            } else {
+                document.getElementById('fx-title').textContent = '➕ අමතර විදේශ මුදල් තැන්පතුව';
+                exBox.classList.add('hidden');
+            }
+            openModal('modal-fx');
+        }
+        function onFxCurrChange() { document.getElementById('fx-rate').value = state.rates[document.getElementById('fx-curr').value] || 0; calcFxLkr(); }
+        function calcFxLkr() { document.getElementById('fx-lkr-preview').textContent = `Rs. ${fmt((parseFloat(document.getElementById('fx-amount').value || 0)) * (parseFloat(document.getElementById('fx-rate').value || 0)))}`; }
+        function saveFxAction() {
+            const mode = document.getElementById('fx-mode').value;
+            const editId = document.getElementById('fx-edit-id').value;
+            const date = document.getElementById('fx-date').value || todayStr();
+            const currency = document.getElementById('fx-curr').value;
+            const amount = parseFloat(document.getElementById('fx-amount').value || 0);
+            const note = document.getElementById('fx-note').value.trim();
+            if (amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+            const rate = mode === 'EXCHANGE' ? parseFloat(document.getElementById('fx-rate').value || 0) : 0;
+            const lkrAmount = mode === 'EXCHANGE' ? amount * rate : 0;
+            if (editId) {
+                const idx = state.vaultExchanges.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.vaultExchanges[idx] = { ...state.vaultExchanges[idx], date, type: mode, currency, amount, rate, lkrAmount, note };
+            } else {
+                state.vaultExchanges.unshift({ id: Date.now(), date, type: mode, currency, amount, rate, lkrAmount, note });
+            }
+            saveStateToCloud(); closeModal('modal-fx'); renderAll();
+            showToast('Vault updated!', 'success');
+        }
+        function renderVault() {
+            const { summary, totalLiveLkr } = getVaultSummary();
+            document.getElementById('vault-body').innerHTML = Object.values(summary).map(d => `<tr class="hover:bg-slate-50">
+                <td class="p-3 font-extrabold">${d.code} (${d.symbol})</td>
+                <td class="p-3 text-right">${fmt(d.received)}</td>
+                <td class="p-3 text-right text-rose-600">${fmt(d.exchanged)}</td>
+                <td class="p-3 text-right font-extrabold text-indigo-700">${fmt(d.held)}</td>
+                <td class="p-3 text-right font-semibold text-amber-700">${fmt(d.rate)}</td>
+                <td class="p-3 text-right font-extrabold text-emerald-700">Rs. ${fmt(d.liveLkr)}</td>
+                <td class="p-3 text-center no-print">${!d.isDefault ? `<button onclick="requestPasswordAction('DEL_CURRENCY', '${d.code}', 'Remove ${d.code}?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>` : '<span class="text-[10px] text-slate-400">Default</span>'}</td>
+            </tr>`).join('');
+            document.getElementById('vault-total').textContent = `Rs. ${fmt(totalLiveLkr)}`;
+            document.getElementById('fx-history-body').innerHTML = state.vaultExchanges.map(fx => `<tr class="hover:bg-slate-50">
+                <td class="p-2.5 whitespace-nowrap">${fx.date}</td>
+                <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${fx.type === 'EXCHANGE' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${fx.type}</span></td>
+                <td class="p-2.5 font-bold">${fx.currency}</td>
+                <td class="p-2.5 text-right font-bold">${fmt(fx.amount)}</td>
+                <td class="p-2.5 text-right">${fx.type === 'EXCHANGE' ? fmt(fx.rate) : '-'}</td>
+                <td class="p-2.5 text-right font-bold text-emerald-700">${fx.type === 'EXCHANGE' ? 'Rs. ' + fmt(fx.lkrAmount) : '-'}</td>
+                <td class="p-2.5">${fx.note || '-'}</td>
+                <td class="p-2.5 text-center no-print">
+                    <button onclick="openFxModal('${fx.type}', ${fx.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
+                    <button onclick="requestPasswordAction('DEL_FX', ${fx.id}, 'Delete FX entry?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
+                </td>
+            </tr>`).join('') || `<tr><td colspan="8" class="p-4 text-center text-slate-400">No history yet.</td></tr>`;
+        }
+
+        // ==========================================
+        // 14. TAB 5: WITHDRAWALS
+        // ==========================================
+        function saveWithdraw() {
+            const editId = document.getElementById('wd-edit-id').value;
+            const date = document.getElementById('wd-date').value || todayStr();
+            const reason = document.getElementById('wd-reason').value.trim() || 'Withdrawal';
+            const amount = parseFloat(document.getElementById('wd-amount').value || 0);
+            if (amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+            if (editId) {
+                const idx = state.withdraws.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.withdraws[idx] = { ...state.withdraws[idx], date, reason, amount };
+            } else {
+                state.withdraws.unshift({ id: Date.now(), date, reason, amount });
+            }
+            resetWithdrawForm(); saveStateToCloud(); renderAll();
+            showToast('Withdrawal saved!', 'success');
+        }
+        function editWithdraw(id) {
+            const w = state.withdraws.find(x => x.id === id);
+            if (!w) return;
+            document.getElementById('wd-edit-id').value = w.id;
+            document.getElementById('wd-date').value = w.date;
+            document.getElementById('wd-reason').value = w.reason;
+            document.getElementById('wd-amount').value = w.amount;
+            document.getElementById('wd-form-title').textContent = '✏️ Edit Withdrawal';
+            document.getElementById('btn-save-wd').textContent = '💾 Update';
+            document.getElementById('btn-cancel-wd').classList.remove('hidden');
+        }
+        function resetWithdrawForm() {
+            document.getElementById('wd-edit-id').value = '';
+            document.getElementById('wd-date').value = todayStr();
+            document.getElementById('wd-reason').value = '';
+            document.getElementById('wd-amount').value = '';
+            document.getElementById('wd-form-title').textContent = '💸 මුදල් ගැනීම් (Add Withdrawal)';
+            document.getElementById('btn-save-wd').textContent = '+ Save Withdrawal';
+            document.getElementById('btn-cancel-wd').classList.add('hidden');
+        }
+        function renderWithdraws() {
+            const list = state.withdraws.filter(w => matchesFilter(w.date));
+            let tot = 0;
+            document.getElementById('wd-body').innerHTML = list.map(w => {
+                tot += Number(w.amount || 0);
+                return `<tr class="hover:bg-slate-50">
+                    <td class="p-3 whitespace-nowrap">${w.date}</td>
+                    <td class="p-3 font-semibold">${w.reason}</td>
+                    <td class="p-3 text-right font-bold text-rose-600">Rs. ${fmt(w.amount)}</td>
+                    <td class="p-3 text-center no-print">
+                        <button onclick="editWithdraw(${w.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
+                        <button onclick="requestPasswordAction('DEL_WITHDRAW', ${w.id}, 'Delete withdrawal?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="4" class="p-6 text-center text-slate-400">මුදල් ගැනීම් නොමැත.</td></tr>`;
+            document.getElementById('wd-foot').innerHTML = `<tr><td colspan="2" class="p-3 text-right">TOTAL</td><td class="p-3 text-right text-rose-700">Rs. ${fmt(tot)}</td><td class="no-print"></td></tr>`;
+        }
+
+        // ==========================================
+        // 15. TAB 6: LOANS GIVEN
+        // ==========================================
+        function saveLoanGiven() {
+            const editId = document.getElementById('lg-edit-id').value;
+            const date = document.getElementById('lg-date').value || todayStr();
+            const name = document.getElementById('lg-name').value.trim();
+            const amount = parseFloat(document.getElementById('lg-amount').value || 0);
+            const note = document.getElementById('lg-note').value.trim();
+            if (!name || amount <= 0) { showToast('නම සහ මුදල ඇතුළත් කරන්න.', 'error'); return; }
+            if (editId) {
+                const idx = state.loansGiven.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.loansGiven[idx] = { ...state.loansGiven[idx], date, name, amount, note };
+            } else {
+                state.loansGiven.unshift({ id: Date.now(), date, name, amount, note, payments: [] });
+            }
+            resetLoanGivenForm(); saveStateToCloud(); renderAll();
+            showToast('Loan Given saved!', 'success');
+        }
+        function editLoanGiven(id) {
+            const l = state.loansGiven.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('lg-edit-id').value = l.id;
+            document.getElementById('lg-date').value = l.date;
+            document.getElementById('lg-name').value = l.name;
+            document.getElementById('lg-amount').value = l.amount;
+            document.getElementById('lg-note').value = l.note || '';
+            document.getElementById('lg-form-title').textContent = `✏️ Edit Loan: ${l.name}`;
+            document.getElementById('btn-save-lg').textContent = '💾 Update';
+            document.getElementById('btn-cancel-lg').classList.remove('hidden');
+        }
+        function resetLoanGivenForm() {
+            document.getElementById('lg-edit-id').value = '';
+            document.getElementById('lg-date').value = todayStr();
+            document.getElementById('lg-name').value = '';
+            document.getElementById('lg-amount').value = '';
+            document.getElementById('lg-note').value = '';
+            document.getElementById('lg-form-title').textContent = '🤝 අන් අයට දුන් ණය (Add Loan Given)';
+            document.getElementById('btn-save-lg').textContent = '+ Save Loan Given';
+            document.getElementById('btn-cancel-lg').classList.add('hidden');
+        }
+        function openLoanGivenRepayModal(id) {
+            const l = state.loansGiven.find(x => x.id === id);
+            if (!l) return;
+            const paid = toArr(l.payments).reduce((s, p) => s + Number(p.amount || 0), 0);
+            const pend = Math.max(0, Number(l.amount || 0) - paid);
+            document.getElementById('lgr-loan-id').value = id;
+            document.getElementById('lgr-info').textContent = `${l.name} | Pending: Rs. ${fmt(pend)}`;
+            document.getElementById('lgr-date').value = todayStr();
+            document.getElementById('lgr-amount').value = pend.toFixed(2);
+            document.getElementById('lgr-note').value = '';
+            openModal('modal-lg-repay');
+        }
+        function saveLoanGivenRepay() {
+            const id = Number(document.getElementById('lgr-loan-id').value);
+            const l = state.loansGiven.find(x => x.id === id);
+            const amount = parseFloat(document.getElementById('lgr-amount').value || 0);
+            if (!l || amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+            if (!Array.isArray(l.payments)) l.payments = [];
+            l.payments.push({ date: document.getElementById('lgr-date').value || todayStr(), amount, method: document.getElementById('lgr-method').value, note: document.getElementById('lgr-note').value.trim() });
+            saveStateToCloud(); closeModal('modal-lg-repay'); renderAll();
+            showToast('Repayment saved!', 'success');
+        }
+        function renderLoansGiven() {
+            let tA = 0, tP = 0, tPend = 0;
+            document.getElementById('lg-body').innerHTML = state.loansGiven.map(l => {
+                const paid = toArr(l.payments).reduce((s, p) => s + Number(p.amount || 0), 0);
+                const pend = Math.max(0, Number(l.amount || 0) - paid);
+                tA += Number(l.amount || 0); tP += paid; tPend += pend;
+                const hist = toArr(l.payments).map((p, idx) => `<div class="flex justify-between items-center bg-slate-50 px-2 py-1 rounded border text-[11px] mb-1">
+                    <span><b>${p.date}</b> • Rs.${fmt(p.amount)} (${p.method || 'Cash'})</span>
+                    <button onclick="requestPasswordAction('DEL_LG_REPAY', {loanId:${l.id}, idx:${idx}}, 'Delete repayment?')" class="text-rose-600 font-bold no-print">✕</button>
+                </div>`).join('') || '<span class="text-xs text-slate-400">No repayments</span>';
+                return `<tr class="hover:bg-slate-50">
+                    <td class="p-3 whitespace-nowrap">${l.date}</td>
+                    <td class="p-3"><div class="font-bold">${l.name}</div><div class="text-[11px] text-slate-500">${l.note || ''}</div></td>
+                    <td class="p-3 text-right font-bold whitespace-nowrap">${fmt(l.amount)}</td>
+                    <td class="p-3 min-w-[200px]">${hist}</td>
+                    <td class="p-3 text-right font-bold text-emerald-700 whitespace-nowrap">${fmt(paid)}</td>
+                    <td class="p-3 text-right font-extrabold ${pend > 0 ? 'text-rose-600' : 'text-slate-400'} whitespace-nowrap">${fmt(pend)}</td>
+                    <td class="p-3 text-center whitespace-nowrap no-print">
+                        ${pend > 0 ? `<button onclick="openLoanGivenRepayModal(${l.id})" class="px-2 py-1 bg-purple-600 text-white rounded text-xs font-bold">+ Repay</button>` : ''}
+                        <button onclick="editLoanGiven(${l.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
+                        <button onclick="requestPasswordAction('DEL_LOAN_GIVEN', ${l.id}, 'Delete Loan Given?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">දුන් ණය නොමැත.</td></tr>`;
+            document.getElementById('lg-foot').innerHTML = `<tr><td colspan="2" class="p-3">TOTALS</td><td class="p-3 text-right">Rs. ${fmt(tA)}</td><td></td><td class="p-3 text-right text-emerald-700">Rs. ${fmt(tP)}</td><td class="p-3 text-right text-rose-600">Rs. ${fmt(tPend)}</td><td class="no-print"></td></tr>`;
+        }
+
+        // ==========================================
+        // 16. TAB 7: MY LOANS (APPLIED LOANS)
+        // ==========================================
+        function saveMyLoan() {
+            const editId = document.getElementById('ml-edit-id').value;
+            const lender = document.getElementById('ml-lender').value.trim();
+            const purpose = document.getElementById('ml-purpose').value.trim();
+            const totalAmount = parseFloat(document.getElementById('ml-total').value || 0);
+            const monthlyInstallment = parseFloat(document.getElementById('ml-inst').value || 0);
+            const startDate = document.getElementById('ml-start').value || todayStr();
+            const nextDueDate = document.getElementById('ml-nextdue').value || todayStr();
+            const reminderDays = parseInt(document.getElementById('ml-remdays').value || '5', 10);
+            if (!lender || totalAmount <= 0) { showToast('බැංකුව සහ ණය මුදල ඇතුළත් කරන්න.', 'error'); return; }
+            if (editId) {
+                const idx = state.myLoans.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.myLoans[idx] = { ...state.myLoans[idx], lender, purpose, totalAmount, monthlyInstallment, startDate, nextDueDate, reminderDays };
+            } else {
+                state.myLoans.unshift({ id: Date.now(), lender, purpose, totalAmount, monthlyInstallment, startDate, nextDueDate, reminderDays, payments: [] });
+            }
+            resetMyLoanForm(); saveStateToCloud(); renderAll();
+            showToast('My Loan saved!', 'success');
+        }
+        function editMyLoan(id) {
+            const l = state.myLoans.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('ml-edit-id').value = l.id;
+            document.getElementById('ml-lender').value = l.lender;
+            document.getElementById('ml-purpose').value = l.purpose || '';
+            document.getElementById('ml-total').value = l.totalAmount;
+            document.getElementById('ml-inst').value = l.monthlyInstallment;
+            document.getElementById('ml-start').value = l.startDate;
+            document.getElementById('ml-nextdue').value = l.nextDueDate;
+            document.getElementById('ml-remdays').value = l.reminderDays || 5;
+            document.getElementById('ml-form-title').textContent = `✏️ Edit My Loan: ${l.lender}`;
+            document.getElementById('btn-save-ml').textContent = '💾 Update';
+            document.getElementById('btn-cancel-ml').classList.remove('hidden');
+        }
+        function resetMyLoanForm() {
+            document.getElementById('ml-edit-id').value = '';
+            document.getElementById('ml-lender').value = '';
+            document.getElementById('ml-purpose').value = '';
+            document.getElementById('ml-total').value = '';
+            document.getElementById('ml-inst').value = '';
+            document.getElementById('ml-start').value = todayStr();
+            document.getElementById('ml-nextdue').value = todayStr();
+            document.getElementById('ml-remdays').value = '5';
+            document.getElementById('ml-form-title').textContent = '🏦 මම ගත්ත ණය (Add My Loan)';
+            document.getElementById('btn-save-ml').textContent = '+ Save My Loan';
+            document.getElementById('btn-cancel-ml').classList.add('hidden');
+        }
+        function openMyLoanPayModal(id) {
+            const l = state.myLoans.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('mlp-loan-id').value = id;
+            document.getElementById('mlp-info').textContent = `${l.lender} | Monthly: Rs. ${fmt(l.monthlyInstallment)}`;
+            document.getElementById('mlp-date').value = todayStr();
+            document.getElementById('mlp-amount').value = l.monthlyInstallment || '';
+            document.getElementById('mlp-nextdue').value = addOneMonth(l.nextDueDate || todayStr());
+            document.getElementById('mlp-note').value = '';
+            openModal('modal-ml-pay');
+        }
+        function saveMyLoanPayment() {
+            const id = Number(document.getElementById('mlp-loan-id').value);
+            const l = state.myLoans.find(x => x.id === id);
+            const amount = parseFloat(document.getElementById('mlp-amount').value || 0);
+            if (!l || amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+            if (!Array.isArray(l.payments)) l.payments = [];
+            l.payments.push({ date: document.getElementById('mlp-date').value || todayStr(), amount, note: document.getElementById('mlp-note').value.trim() });
+            l.nextDueDate = document.getElementById('mlp-nextdue').value || addOneMonth(l.nextDueDate);
+            saveStateToCloud(); closeModal('modal-ml-pay'); renderAll();
+            showToast('වාරිකය සටහන් කළා!', 'success');
+        }
+        function renderMyLoans() {
+            let tA = 0, tP = 0, tR = 0;
+            document.getElementById('ml-body').innerHTML = state.myLoans.map(l => {
+                const paid = toArr(l.payments).reduce((s, p) => s + Number(p.amount || 0), 0);
+                const rem = Math.max(0, Number(l.totalAmount || 0) - paid);
+                tA += Number(l.totalAmount || 0); tP += paid; tR += rem;
+                const diff = daysDiffFromToday(l.nextDueDate);
+                const remDays = Number(l.reminderDays || 5);
+                let badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${l.nextDueDate} (Active)</span>`;
+                if (rem <= 0) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">Settled</span>`;
+                else if (diff < 0) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white">${l.nextDueDate} (Overdue)</span>`;
+                else if (diff <= remDays) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">${l.nextDueDate} (Due Soon)</span>`;
+                const hist = toArr(l.payments).map(p => `<div class="text-[11px] bg-slate-50 px-2 py-0.5 rounded border mb-1"><b>${p.date}</b> • Rs.${fmt(p.amount)}</div>`).join('') || '<span class="text-xs text-slate-400">No payments</span>';
+                return `<tr class="hover:bg-slate-50">
+                    <td class="p-3"><div class="font-bold">${l.lender}</div><div class="text-[11px] text-slate-500">${l.purpose || ''}</div></td>
+                    <td class="p-3 text-right whitespace-nowrap"><div class="font-bold">${fmt(l.totalAmount)}</div><div class="text-[11px] text-orange-700">${fmt(l.monthlyInstallment)}/mo</div></td>
+                    <td class="p-3 whitespace-nowrap">${badge}</td>
+                    <td class="p-3 min-w-[180px]">${hist}</td>
+                    <td class="p-3 text-right font-bold text-emerald-700 whitespace-nowrap">${fmt(paid)}</td>
+                    <td class="p-3 text-right font-extrabold text-rose-600 whitespace-nowrap">${fmt(rem)}</td>
+                    <td class="p-3 text-center whitespace-nowrap no-print">
+                        ${rem > 0 ? `<button onclick="openMyLoanPayModal(${l.id})" class="px-2 py-1 bg-orange-600 text-white rounded text-xs font-bold">+ Pay</button>` : ''}
+                        <button onclick="editMyLoan(${l.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
+                        <button onclick="requestPasswordAction('DEL_MY_LOAN', ${l.id}, 'Delete My Loan?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">මම ගත්ත ණය නොමැත.</td></tr>`;
+            document.getElementById('ml-foot').innerHTML = `<tr><td>TOTALS</td><td class="p-3 text-right">Rs. ${fmt(tA)}</td><td colspan="2"></td><td class="p-3 text-right text-emerald-700">Rs. ${fmt(tP)}</td><td class="p-3 text-right text-rose-600">Rs. ${fmt(tR)}</td><td class="no-print"></td></tr>`;
+        }
+
+        // ==========================================
+        // 17. TAB 8: BANK BOOK (Rs. 1,000 x 5 YEARS)
+        // ==========================================
+        function syncBankPlanInputs() {
+            const p = state.bankPlan;
+            document.getElementById('bp-bank').value = p.bankName || '';
+            document.getElementById('bp-monthly').value = p.monthlyAmount || 1000;
+            document.getElementById('bp-years').value = p.totalYears || 5;
+            document.getElementById('bp-dueday').value = p.dueDay || 5;
+            document.getElementById('bp-startmonth').value = p.startMonth || todayStr().substring(0, 7);
+        }
+        function saveBankPlanSettings() {
+            state.bankPlan = {
+                bankName: document.getElementById('bp-bank').value.trim() || 'මගේ බැංකු පොත',
+                monthlyAmount: parseFloat(document.getElementById('bp-monthly').value || 1000),
+                totalYears: parseInt(document.getElementById('bp-years').value || '5', 10),
+                dueDay: parseInt(document.getElementById('bp-dueday').value || '5', 10),
+                startMonth: document.getElementById('bp-startmonth').value || todayStr().substring(0, 7)
+            };
+            saveStateToCloud(); renderAll();
+            showToast('බැංකු පොතේ සැලැස්ම සුරැකුණි!', 'success');
+        }
+        function quickDepositCurrentMonth() {
+            const curMonth = todayStr().substring(0, 7);
+            const amt = Number(state.bankPlan.monthlyAmount || 1000);
+            state.bankDeposits.unshift({ id: Date.now(), forMonth: curMonth, date: todayStr(), amount: amt, note: 'Monthly Auto Deposit' });
+            saveStateToCloud(); renderAll();
+            showToast(`${curMonth} මාසයේ Rs. ${fmt(amt)} තැන්පත් කළා!`, 'success');
+        }
+        function saveBankDeposit() {
+            const editId = document.getElementById('bd-edit-id').value;
+            const forMonth = document.getElementById('bd-month').value || todayStr().substring(0, 7);
+            const date = document.getElementById('bd-date').value || todayStr();
+            const amount = parseFloat(document.getElementById('bd-amount').value || 0);
+            const note = document.getElementById('bd-note').value.trim();
+            if (amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+            if (editId) {
+                const idx = state.bankDeposits.findIndex(x => String(x.id) === String(editId));
+                if (idx !== -1) state.bankDeposits[idx] = { ...state.bankDeposits[idx], forMonth, date, amount, note };
+            } else {
+                state.bankDeposits.unshift({ id: Date.now(), forMonth, date, amount, note });
+            }
+            resetBankDepForm(); saveStateToCloud(); renderAll();
+            showToast('Deposit saved!', 'success');
+        }
+        function editBankDeposit(id) {
+            const d = state.bankDeposits.find(x => x.id === id);
+            if (!d) return;
+            document.getElementById('bd-edit-id').value = d.id;
+            document.getElementById('bd-month').value = d.forMonth;
+            document.getElementById('bd-date').value = d.date;
+            document.getElementById('bd-amount').value = d.amount;
+            document.getElementById('bd-note').value = d.note || '';
+            document.getElementById('bd-form-title').textContent = '✏️ Edit Deposit';
+            document.getElementById('btn-save-bd').textContent = '💾 Update';
+            document.getElementById('btn-cancel-bd').classList.remove('hidden');
+        }
+        function resetBankDepForm() {
+            document.getElementById('bd-edit-id').value = '';
+            document.getElementById('bd-month').value = todayStr().substring(0, 7);
+            document.getElementById('bd-date').value = todayStr();
+            document.getElementById('bd-amount').value = state.bankPlan.monthlyAmount || 1000;
+            document.getElementById('bd-note').value = '';
+            document.getElementById('bd-form-title').textContent = '➕ තැන්පතුවක් සටහන් කරන්න (Add/Edit Deposit)';
+            document.getElementById('btn-save-bd').textContent = '+ Save Deposit';
+            document.getElementById('btn-cancel-bd').classList.add('hidden');
+        }
+        function renderBankBook() {
+            const p = state.bankPlan;
+            const totalMonths = Number(p.totalYears || 5) * 12;
+            const target = Number(p.monthlyAmount || 1000) * totalMonths;
+            const saved = state.bankDeposits.reduce((s, d) => s + Number(d.amount || 0), 0);
+            const paidMonths = state.bankDeposits.length;
+            const pct = target > 0 ? Math.min(100, (saved / target) * 100) : 0;
+            const curMonth = todayStr().substring(0, 7);
+            const isPaidNow = state.bankDeposits.some(d => d.forMonth === curMonth);
+
+            document.getElementById('bb-summary-title').textContent = `📘 ${p.bankName}`;
+            document.getElementById('bb-summary-sub').textContent = `Rs. ${fmt(p.monthlyAmount)} × ${totalMonths} Months (${p.totalYears} Years) = Target Rs. ${fmt(target)}`;
+            document.getElementById('bb-progress-bar').style.width = `${pct.toFixed(1)}%`;
+            document.getElementById('bb-paid-months').textContent = `${paidMonths} / ${totalMonths}`;
+            document.getElementById('bb-total-saved').textContent = `Rs. ${fmt(saved)}`;
+            document.getElementById('bb-rem-months').textContent = Math.max(0, totalMonths - paidMonths);
+            document.getElementById('bb-rem-amt').textContent = `Rs. ${fmt(Math.max(0, target - saved))}`;
+            document.getElementById('btn-quick-bb').textContent = `+ මෙම මාසයේ රු. ${fmt(p.monthlyAmount)} තැන්පත් කරන්න`;
+            document.getElementById('bb-month-status').textContent = isPaidNow ? `✓ ${curMonth} තැන්පත් කර ඇත` : `⏳ ${curMonth} තැන්පත් කළ යුතුයි`;
+
+            document.getElementById('bd-body').innerHTML = state.bankDeposits.map((d, idx) => `<tr class="hover:bg-slate-50">
+                <td class="p-2.5 text-center font-bold">${state.bankDeposits.length - idx}</td>
+                <td class="p-2.5 font-bold text-teal-800">${d.forMonth}</td>
+                <td class="p-2.5 whitespace-nowrap">${d.date}</td>
+                <td class="p-2.5 text-right font-bold text-emerald-700">Rs. ${fmt(d.amount)}</td>
+                <td class="p-2.5">${d.note || '-'}</td>
+                <td class="p-2.5 text-center no-print">
+                    <button onclick="editBankDeposit(${d.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
+                    <button onclick="requestPasswordAction('DEL_BANK_DEP', ${d.id}, 'Delete deposit?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
+                </td>
+            </tr>`).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">තැන්පතු නොමැත.</td></tr>`;
+        }
+
+        // ==========================================
+        // 18. TAB 9: PROGRESS REPORT & TAB 10: LOGS
+        // ==========================================
+        function renderProgressReport() {
+            const { year } = getFilter();
+            const map = {};
+            const ensure = m => { if (!map[m]) map[m] = { bata: 0, tourInc: 0, dirInc: 0, tips: 0, exp: 0, bank: 0 }; };
+
+            state.tours.forEach(t => { if (!t.start || (year !== 'ALL' && t.start.substring(0, 4) !== year)) return; const m = t.start.substring(0, 7); ensure(m); map[m].bata += Number(t.bata || 0); map[m].tourInc += getTourIncomeVal(t); map[m].tips += getTourTipsLkr(t); map[m].exp += Number(t.exp || 0); });
+            state.ebook.forEach(e => { if (!e.date || (year !== 'ALL' && e.date.substring(0, 4) !== year)) return; const m = e.date.substring(0, 7); ensure(m); if (e.type === 'INCOME') map[m].dirInc += Number(e.amount || 0); else map[m].exp += Number(e.amount || 0); });
+            state.withdraws.forEach(w => { if (!w.date || (year !== 'ALL' && w.date.substring(0, 4) !== year)) return; const m = w.date.substring(0, 7); ensure(m); map[m].exp += Number(w.amount || 0); });
+            state.bankDeposits.forEach(d => { if (!d.date || (year !== 'ALL' && d.date.substring(0, 4) !== year)) return; const m = d.date.substring(0, 7); ensure(m); map[m].bank += Number(d.amount || 0); });
+
+            let tB = 0, tTI = 0, tDI = 0, tTp = 0, tE = 0, tBk = 0, tNet = 0;
+            const html = Object.keys(map).sort().map(m => {
+                const d = map[m];
+                const net = (d.bata + d.tourInc + d.dirInc + d.tips) - d.exp;
+                tB += d.bata; tTI += d.tourInc; tDI += d.dirInc; tTp += d.tips; tE += d.exp; tBk += d.bank; tNet += net;
+                return `<tr class="hover:bg-slate-50">
+                    <td class="p-3 font-bold">${m}</td>
+                    <td class="p-3 text-right">${fmt(d.bata)}</td>
+                    <td class="p-3 text-right">${fmt(d.tourInc)}</td>
+                    <td class="p-3 text-right">${fmt(d.dirInc)}</td>
+                    <td class="p-3 text-right text-amber-700">${fmt(d.tips)}</td>
+                    <td class="p-3 text-right text-rose-600">${fmt(d.exp)}</td>
+                    <td class="p-3 text-right text-teal-700">${fmt(d.bank)}</td>
+                    <td class="p-3 text-right font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${fmt(net)}</td>
+                </tr>`;
+            }).join('');
+            document.getElementById('prog-body').innerHTML = html || `<tr><td colspan="8" class="p-6 text-center text-slate-400">දත්ත නොමැත.</td></tr>`;
+            document.getElementById('prog-foot').innerHTML = `<tr><td class="p-3">TOTAL</td><td class="p-3 text-right">${fmt(tB)}</td><td class="p-3 text-right">${fmt(tTI)}</td><td class="p-3 text-right">${fmt(tDI)}</td><td class="p-3 text-right">${fmt(tTp)}</td><td class="p-3 text-right text-rose-600">${fmt(tE)}</td><td class="p-3 text-right text-teal-700">${fmt(tBk)}</td><td class="p-3 text-right text-emerald-700">Rs. ${fmt(tNet)}</td></tr>`;
+        }
+
+        function renderDeleteLogs() {
+            const q = document.getElementById('log-search').value.trim().toLowerCase();
+            const list = state.deleteLogs.filter(l => !q || `${l.timestamp} ${l.userEmail} ${l.module} ${l.details} ${l.reason}`.toLowerCase().includes(q));
+            document.getElementById('logs-body').innerHTML = list.map(l => `<tr class="hover:bg-slate-50">
+                <td class="p-3 whitespace-nowrap font-mono text-xs text-slate-500">${l.timestamp}</td>
+                <td class="p-3 text-xs font-semibold">${l.userEmail}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">${l.module}</span></td>
+                <td class="p-3">${l.details}</td>
+                <td class="p-3 text-slate-600">${l.reason}</td>
+            </tr>`).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">ආරක්ෂක සටහන් නොමැත.</td></tr>`;
+        }
+
+        // ==========================================
+        // 19. SINHALA-SAFE PDF DOWNLOAD & BACKUP
+        // ==========================================
+        function downloadSectionPDF(elementId, title, filename, orientation = 'landscape') {
+            const src = document.getElementById(elementId);
+            if (!src) return;
+            if (typeof html2pdf === 'undefined') { window.print(); return; }
+
+            const wrapper = document.createElement('div');
+            wrapper.style.padding = '14px';
+            wrapper.style.background = '#ffffff';
+            wrapper.style.fontFamily = "'Inter', 'Noto Sans Sinhala', sans-serif";
+            wrapper.innerHTML = `<div style="border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:12px;">
+                <h2 style="margin:0; font-size:16px; font-weight:800; color:#0f172a;">THARINDU PRO DATABASE — ${title}</h2>
+                <p style="margin:4px 0 0; font-size:11px; color:#475569;">Period: ${document.getElementById('active-period-pill').textContent} | Generated: ${nowTimestamp()}</p>
+            </div>`;
+            const clone = src.cloneNode(true);
+            clone.querySelectorAll('.no-print').forEach(el => el.remove());
+            wrapper.appendChild(clone);
+
+            showToast('PDF සකසමින් පවතී...', 'info');
+            html2pdf().set({
+                margin: 8,
+                filename: `Tharindu_${filename}_${todayStr()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation }
+            }).from(wrapper).save().then(() => showToast('PDF Download සාර්ථකයි!', 'success')).catch(() => window.print());
+        }
+
+        function backupJSON() {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+            a.download = `tharindu_cloud_backup_${todayStr()}.json`; a.click();
+            showToast('Backup JSON downloaded!', 'success');
+        }
+        function restoreJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const d = JSON.parse(ev.target.result);
+                    if (d.loans && !d.loansGiven) d.loansGiven = d.loans; // Backward compatibility with old mylast.html
+                    state = normalizeState(d);
+                    saveStateToCloud();
+                    renderRatesBar(); renderTourTipsInputs(); syncBankPlanInputs(); renderAll();
+                    showToast('Backup restored & synced to Firebase Cloud!', 'success');
+                } catch (err) {
+                    showToast('Invalid JSON file!', 'error');
+                }
+                e.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // ==========================================
+        // 20. MASTER RENDER & INIT
+        // ==========================================
+        function renderAll() {
+            renderAlerts();
+            renderDashboard();
+            renderEbook();
+            renderTours();
+            renderVault();
+            renderWithdraws();
+            renderLoansGiven();
+            renderMyLoans();
+            renderBankBook();
+            renderProgressReport();
+            renderDeleteLogs();
+        }
+
+        let uiInitialized = false;
+        function initAppUI() {
+            if (uiInitialized) return;
+            uiInitialized = true;
+            const t = todayStr();
+            ['eb-date', 't-start', 't-end', 'wd-date', 'lg-date', 'ml-start', 'ml-nextdue', 'bd-date'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = t;
+            });
+            document.getElementById('bd-month').value = t.substring(0, 7);
+            initGlobalFilter();
+            renderRatesBar();
+            renderTourTipsInputs();
+            syncBankPlanInputs();
+            calcTourBata();
+            openTab('tab-dash');
+            onGlobalFilterChange();
+        }
+    </script>
+</body>
+</html>
