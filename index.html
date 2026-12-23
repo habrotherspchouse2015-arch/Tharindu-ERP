@@ -632,23 +632,74 @@
                             </table>
                         </div>
 
-                        <h3 class="text-sm font-extrabold text-slate-700 mb-2">📜 Exchange & Manual Deposit History</h3>
-                        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
-                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                <thead class="bg-slate-700 text-white text-xs uppercase">
-                                    <tr>
-                                        <th class="p-2.5">Date</th>
-                                        <th class="p-2.5">Type</th>
-                                        <th class="p-2.5">Currency</th>
-                                        <th class="p-2.5 text-right">Foreign Amt</th>
-                                        <th class="p-2.5 text-right">Rate</th>
-                                        <th class="p-2.5 text-right">LKR Received</th>
-                                        <th class="p-2.5">Note</th>
-                                        <th class="p-2.5 text-center no-print">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="fx-history-body" class="divide-y divide-slate-200"></tbody>
-                            </table>
+                        <!-- Complete Currency & Exchange History Section -->
+                        <div id="fx-history-pdf-area" class="mt-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-800">📜 විදේශ මුදල් සම්පූර්ණ ඉතිහාසය (Currency & Exchange History)</h3>
+                                    <p class="text-[11px] text-slate-500">ලැබුණු ටිප්ස්, තැන්පතු, LKR වලට මාරු කළ අනුපාත, ලැබුණු LKR මුදල සහ ඒ ඒ අවස්ථාවේ ඔබ ළඟ තිබූ ශේෂය / නෝට්ටු විස්තර</p>
+                                </div>
+                                <button onclick="downloadSectionPDF('fx-history-pdf-area', 'Foreign Currency & Exchange History', 'Currency_History', 'landscape')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition no-print self-start sm:self-auto">
+                                    📄 History PDF
+                                </button>
+                            </div>
+
+                            <!-- History Filter Bar -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-3 flex flex-wrap items-center gap-2 no-print">
+                                <select id="fxh-curr" onchange="renderVaultHistory()" class="px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
+                                    <option value="ALL">සියලුම මුදල් (All Currencies)</option>
+                                </select>
+                                <select id="fxh-type" onchange="renderVaultHistory()" class="px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
+                                    <option value="ALL">සියලුම ගනුදෙනු (All Movements)</option>
+                                    <option value="EXCHANGE">💱 LKR මාරු කළ ඒවා පමණක් (Exchanges Only)</option>
+                                    <option value="TOUR_TIP">🚐 ටුවර් ටිප්ස් පමණක් (Tour Tips)</option>
+                                    <option value="DEPOSIT">➕ අමතර තැන්පතු පමණක් (Deposits)</option>
+                                </select>
+                                <select id="fxh-period" onchange="renderVaultHistory()" class="px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
+                                    <option value="ALL_TIME">🌐 සියලුම කාලය (All Time)</option>
+                                    <option value="GLOBAL">📅 තෝරාගත් කාල පරාසය (Selected Period)</option>
+                                </select>
+                                <input type="text" id="fxh-search" oninput="renderVaultHistory()" placeholder="🔍 ටුවර් නම / බැංකුව / දිනය සොයන්න..." class="flex-1 min-w-[180px] px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
+                            </div>
+
+                            <!-- History Summary KPI Strip -->
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                                    <span class="block text-[10px] font-bold text-emerald-700 uppercase">මුළු ලැබුණු ගනුදෙනු (Inflows)</span>
+                                    <span id="fxh-kpi-in" class="text-xs sm:text-sm font-extrabold text-emerald-900">0</span>
+                                </div>
+                                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                                    <span class="block text-[10px] font-bold text-amber-800 uppercase">මුළු LKR මාරු කිරීම් (Exchanges)</span>
+                                    <span id="fxh-kpi-ex" class="text-xs sm:text-sm font-extrabold text-amber-900">0</span>
+                                </div>
+                                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5">
+                                    <span class="block text-[10px] font-bold text-indigo-700 uppercase">මාරු කර ලැබුණු මුළු LKR</span>
+                                    <span id="fxh-kpi-lkr" class="text-xs sm:text-sm font-extrabold text-indigo-900">Rs. 0.00</span>
+                                </div>
+                                <div class="bg-slate-100 border border-slate-300 rounded-xl p-2.5">
+                                    <span id="fxh-kpi-avg-label" class="block text-[10px] font-bold text-slate-600 uppercase">සාමාන්‍ය මාරු අනුපාතය (Avg Rate)</span>
+                                    <span id="fxh-kpi-avg" class="text-xs sm:text-sm font-extrabold text-slate-900">-</span>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead class="bg-slate-700 text-white text-xs uppercase">
+                                        <tr>
+                                            <th class="p-2.5 whitespace-nowrap">දිනය (Date)</th>
+                                            <th class="p-2.5">වර්ගය / විස්තරය</th>
+                                            <th class="p-2.5">Currency</th>
+                                            <th class="p-2.5 text-right whitespace-nowrap">මුදල & නෝට්ටු</th>
+                                            <th class="p-2.5 text-right whitespace-nowrap">LKR Rate</th>
+                                            <th class="p-2.5 text-right whitespace-nowrap">ලැබුණු LKR</th>
+                                            <th class="p-2.5 whitespace-nowrap">එවකට ළඟ තිබූ ශේෂය (Before ➔ After)</th>
+                                            <th class="p-2.5 text-center no-print">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fx-history-body" class="divide-y divide-slate-200"></tbody>
+                                    <tfoot id="fx-history-foot" class="bg-slate-100 font-bold text-xs"></tfoot>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1163,20 +1214,84 @@
                     </table>
                 </div>
 
-                <h4 class="text-xs font-extrabold text-slate-700 uppercase mb-2">📜 මෙම මුදල් ඒකකයේ ගනුදෙනු ඉතිහාසය (Note Transactions)</h4>
+                <h4 class="text-xs font-extrabold text-slate-700 uppercase mb-2">📜 මෙම මුදල් ඒකකයේ ගනුදෙනු සහ මාරු කිරීමේ ඉතිහාසය (History)</h4>
                 <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead class="bg-slate-700 text-white uppercase">
                             <tr>
-                                <th class="p-2">Date</th>
-                                <th class="p-2">Source</th>
-                                <th class="p-2 text-right">Amount</th>
-                                <th class="p-2">නෝට්ටු විස්තරය (Notes)</th>
+                                <th class="p-2 whitespace-nowrap">Date</th>
+                                <th class="p-2">Source / Note</th>
+                                <th class="p-2 text-right whitespace-nowrap">Amount & Notes</th>
+                                <th class="p-2 text-right whitespace-nowrap">Rate (LKR)</th>
+                                <th class="p-2 text-right whitespace-nowrap">LKR Received</th>
+                                <th class="p-2 whitespace-nowrap">එවකට ශේෂය (After)</th>
                             </tr>
                         </thead>
                         <tbody id="vn-history-body" class="divide-y divide-slate-200"></tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Historical Vault Snapshot Modal ("ඒ කාලේ මගේ ළඟ තිබ්බ විදිහ") -->
+    <div id="modal-fx-snapshot" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[116] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto custom-scroll">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <h3 id="snap-title" class="text-base sm:text-lg font-extrabold text-slate-800">🕰️ එවකට විදේශ මුදල් තිබූ ආකාරය</h3>
+                    <p id="snap-sub" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadFxSnapshotPDF()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow">📄 PDF</button>
+                    <button onclick="closeModal('modal-fx-snapshot')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl">✕ Close</button>
+                </div>
+            </div>
+
+            <div id="snap-pdf-area">
+                <!-- Transaction Details Box -->
+                <div id="snap-tx-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-4"></div>
+
+                <!-- Before -> After Comparison for This Currency -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <span class="text-[11px] font-extrabold text-amber-800 block mb-1">⬅️ ගනුදෙනුවට පෙර තිබූ විදිහ (Before)</span>
+                        <div id="snap-before-bal" class="text-base font-extrabold text-slate-900">0.00</div>
+                        <div id="snap-before-notes" class="text-xs font-semibold text-amber-900 mt-1">-</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <span class="text-[11px] font-extrabold text-emerald-800 block mb-1">➡️ ගනුදෙනුවෙන් පසු තිබූ විදිහ (After)</span>
+                        <div id="snap-after-bal" class="text-base font-extrabold text-emerald-900">0.00</div>
+                        <div id="snap-after-notes" class="text-xs font-semibold text-emerald-800 mt-1">-</div>
+                    </div>
+                </div>
+
+                <!-- Full Vault Snapshot at That Point in Time -->
+                <h4 class="text-xs font-extrabold text-slate-700 uppercase mb-2">🏦 ඒ අවස්ථාවේ මුළු විදේශ මුදල් ගබඩාවේ තිබූ සියලුම මුදල් (Full Vault State Then)</h4>
+                <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-slate-800 text-white text-xs uppercase">
+                            <tr>
+                                <th class="p-2.5">Currency</th>
+                                <th class="p-2.5 text-right">එවකට තිබූ ශේෂය</th>
+                                <th class="p-2.5">එවකට තිබූ නෝට්ටු (Notes Held Then)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="snap-vault-body" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. In-App Warning / Duplicate Confirmation Modal -->
+    <div id="modal-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[118] hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 id="confirm-title" class="text-base sm:text-lg font-extrabold text-amber-700 mb-2">⚠️ තහවුරු කරන්න</h3>
+            <p id="confirm-msg" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-5"></p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold rounded-xl">නැහැ (Cancel)</button>
+                <button type="button" id="btn-confirm-proceed" onclick="proceedConfirmModal()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold rounded-xl">ඔව්, දිගටම කරන්න</button>
             </div>
         </div>
     </div>
@@ -1206,6 +1321,7 @@
         const ADMIN_PWD = "THARINDU@1234";
         const CACHE_KEY = "tharindu_cloud_cache_v3";
         const PENDING_KEY = "tharindu_pending_sync";
+        const PENDING_SECTIONS_KEY = "tharindu_pending_sections_v1";
 
         const DEFAULT_CURRENCIES = [
             { code: 'USD', name: 'US Dollar', symbol: '$', isDefault: true },
@@ -1264,8 +1380,14 @@
         let currentUser = null;
         let isConnected = false;
         let dbListenerAttached = false;
+        let connListenerAttached = false;
+        let cloudLoaded = false;
+        let isSyncingToCloud = false;
+        let liveRatesFetchedOnce = false;
         let alertsHidden = false;
         let pendingPwdAction = null;
+        let pendingConfirmCallback = null;
+        let lastSaveActionStamp = {};
         let chartLineInstance = null;
         let chartGrowthInstance = null;
         let chartVaultInstance = null;
@@ -1275,6 +1397,8 @@
         let fxDraftNotes = {};
         let fxExtraDenoms = [];
         let activeVaultModalCurr = '';
+        let cachedCurrencyHistory = [];
+        let activeSnapLabel = '';
 
         function toArr(v) {
             if (!v) return [];
@@ -1412,6 +1536,39 @@
             c.appendChild(el);
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
         }
+        function escHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function guardDoubleClick(key, ms = 900) {
+            const now = Date.now();
+            if (lastSaveActionStamp[key] && (now - lastSaveActionStamp[key]) < ms) {
+                return false;
+            }
+            lastSaveActionStamp[key] = now;
+            return true;
+        }
+        function openConfirmModal(title, message, onProceed, btnText = 'ඔව්, දිගටම කරන්න') {
+            pendingConfirmCallback = onProceed;
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = message;
+            document.getElementById('btn-confirm-proceed').textContent = btnText;
+            openModal('modal-confirm');
+        }
+        function closeConfirmModal() {
+            pendingConfirmCallback = null;
+            closeModal('modal-confirm');
+        }
+        function proceedConfirmModal() {
+            const cb = pendingConfirmCallback;
+            pendingConfirmCallback = null;
+            closeModal('modal-confirm');
+            if (typeof cb === 'function') cb();
+        }
 
         // ==========================================
         // 4. FIREBASE AUTHENTICATION & SYNC ENGINE
@@ -1472,8 +1629,61 @@
             }
         }
 
+        function getPendingSections() {
+            try {
+                const raw = localStorage.getItem(PENDING_SECTIONS_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr) && arr.length > 0) return arr;
+                }
+            } catch (e) {}
+            if (localStorage.getItem(PENDING_KEY) === 'true') return ['__FULL__'];
+            return [];
+        }
+
+        function addPendingSections(sections) {
+            const cur = new Set(getPendingSections());
+            if (!sections || sections === '__FULL__' || (Array.isArray(sections) && sections.includes('__FULL__'))) {
+                cur.clear();
+                cur.add('__FULL__');
+            } else if (!cur.has('__FULL__')) {
+                (Array.isArray(sections) ? sections : [sections]).forEach(s => { if (s) cur.add(s); });
+            }
+            const arr = Array.from(cur);
+            try {
+                localStorage.setItem(PENDING_SECTIONS_KEY, JSON.stringify(arr));
+                localStorage.setItem(PENDING_KEY, 'true');
+            } catch (e) {}
+        }
+
+        function clearPendingSections(syncedKeys) {
+            if (!syncedKeys || syncedKeys === '__FULL__') {
+                localStorage.removeItem(PENDING_SECTIONS_KEY);
+                localStorage.removeItem(PENDING_KEY);
+                return;
+            }
+            const removeSet = new Set(Array.isArray(syncedKeys) ? syncedKeys : [syncedKeys]);
+            const remaining = getPendingSections().filter(k => !removeSet.has(k));
+            if (remaining.length === 0) {
+                localStorage.removeItem(PENDING_SECTIONS_KEY);
+                localStorage.removeItem(PENDING_KEY);
+            } else {
+                try { localStorage.setItem(PENDING_SECTIONS_KEY, JSON.stringify(remaining)); } catch (e) {}
+            }
+        }
+
+        window.addEventListener('beforeunload', evt => {
+            if (isSyncingToCloud || getPendingSections().length > 0) {
+                evt.preventDefault();
+                evt.returnValue = '';
+            }
+        });
+
         function handleLogout() {
             if (dbListenerAttached) { dbRef.off(); dbListenerAttached = false; }
+            if (connListenerAttached) { db.ref('.info/connected').off(); connListenerAttached = false; }
+            cloudLoaded = false;
+            liveRatesFetchedOnce = false;
             auth.signOut().then(() => {
                 showToast('පද්ධතියෙන් ඉවත් විය (Logged Out)', 'info');
             });
@@ -1488,31 +1698,96 @@
                 pill.textContent = '🟡 Syncing...';
                 pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
             } else {
-                const pending = localStorage.getItem(PENDING_KEY) === 'true';
+                const pending = getPendingSections().length > 0;
                 pill.textContent = pending ? '🔴 Offline • Local Saved (Pending Sync)' : '🔴 Offline • Local Cache';
                 pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
             }
         }
 
-        function saveStateToCloud() {
+        function flushPendingSync(showNotify = false) {
+            if (!currentUser || !isConnected || !cloudLoaded) return;
+            const pending = getPendingSections();
+            if (pending.length === 0) {
+                updateSyncBadge('ONLINE');
+                return;
+            }
+            isSyncingToCloud = true;
+            updateSyncBadge('SYNCING');
+
+            if (pending.includes('__FULL__')) {
+                dbRef.set(state).then(() => {
+                    isSyncingToCloud = false;
+                    clearPendingSections('__FULL__');
+                    updateSyncBadge('ONLINE');
+                    if (showNotify) showToast('Offline දත්ත ස්වයංක්‍රීයව Cloud වෙත Sync විය!', 'success');
+                }).catch(err => {
+                    isSyncingToCloud = false;
+                    updateSyncBadge('OFFLINE');
+                    showToast('Cloud Sync Error: ' + (err.code || err.message), 'error');
+                });
+            } else {
+                const patch = { lastUpdated: state.lastUpdated || Date.now() };
+                pending.forEach(sec => {
+                    if (state[sec] !== undefined) patch[sec] = state[sec];
+                });
+                dbRef.update(patch).then(() => {
+                    isSyncingToCloud = false;
+                    clearPendingSections(pending);
+                    updateSyncBadge('ONLINE');
+                    if (showNotify) showToast('Offline දත්ත ස්වයංක්‍රීයව Cloud වෙත Sync විය!', 'success');
+                }).catch(err => {
+                    isSyncingToCloud = false;
+                    updateSyncBadge('OFFLINE');
+                    showToast('Cloud Sync Error: ' + (err.code || err.message), 'error');
+                });
+            }
+        }
+
+        function saveStateToCloud(sections = '__FULL__') {
             state.lastUpdated = Date.now();
             try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (e) {}
 
             if (!currentUser) return;
-            if (!isConnected) {
-                localStorage.setItem(PENDING_KEY, 'true');
-                updateSyncBadge('OFFLINE');
+            const isFull = !sections || sections === '__FULL__' || (Array.isArray(sections) && sections.includes('__FULL__'));
+            const secList = isFull ? ['__FULL__'] : (Array.isArray(sections) ? sections : [sections]);
+
+            // Prevent writing before initial Cloud data loads (eliminates race-condition overwrite)
+            if (!isConnected || (!cloudLoaded && !isFull)) {
+                addPendingSections(secList);
+                updateSyncBadge(isConnected ? 'SYNCING' : 'OFFLINE');
                 return;
             }
+
+            isSyncingToCloud = true;
             updateSyncBadge('SYNCING');
-            dbRef.set(state).then(() => {
-                localStorage.removeItem(PENDING_KEY);
-                updateSyncBadge('ONLINE');
-            }).catch(err => {
-                localStorage.setItem(PENDING_KEY, 'true');
-                updateSyncBadge('OFFLINE');
-                showToast('Cloud Save Error: ' + (err.code || err.message), 'error');
-            });
+
+            if (isFull) {
+                dbRef.set(state).then(() => {
+                    isSyncingToCloud = false;
+                    clearPendingSections('__FULL__');
+                    updateSyncBadge('ONLINE');
+                }).catch(err => {
+                    isSyncingToCloud = false;
+                    addPendingSections('__FULL__');
+                    updateSyncBadge('OFFLINE');
+                    showToast('Cloud Save Error: ' + (err.code || err.message), 'error');
+                });
+            } else {
+                const patch = { lastUpdated: state.lastUpdated };
+                secList.forEach(sec => {
+                    if (state[sec] !== undefined) patch[sec] = state[sec];
+                });
+                dbRef.update(patch).then(() => {
+                    isSyncingToCloud = false;
+                    clearPendingSections(secList);
+                    updateSyncBadge(getPendingSections().length > 0 ? 'SYNCING' : 'ONLINE');
+                }).catch(err => {
+                    isSyncingToCloud = false;
+                    addPendingSections(secList);
+                    updateSyncBadge('OFFLINE');
+                    showToast('Cloud Save Error: ' + (err.code || err.message), 'error');
+                });
+            }
         }
 
         function checkLegacyMigration(isCloudEmpty) {
@@ -1543,7 +1818,7 @@
                     if (lr) state.rates = { ...state.rates, ...lr };
                 }
                 document.getElementById('migration-banner').classList.add('hidden');
-                saveStateToCloud();
+                saveStateToCloud('__FULL__');
                 renderAll();
                 showToast('පැරණි දත්ත සාර්ථකව Cloud වෙත Upload කළා!', 'success');
             } catch (e) {
@@ -1552,30 +1827,28 @@
         }
 
         function startCloudSync() {
-            // Load local cache immediately for fast render
+            // Load local cache immediately for fast initial display
             try {
                 const cached = localStorage.getItem(CACHE_KEY);
                 if (cached) state = normalizeState(JSON.parse(cached));
             } catch (e) {}
 
-            // Monitor Firebase connection status
-            db.ref('.info/connected').on('value', snap => {
-                isConnected = !!snap.val();
-                if (isConnected) {
-                    if (localStorage.getItem(PENDING_KEY) === 'true') {
-                        updateSyncBadge('SYNCING');
-                        dbRef.set(state).then(() => {
-                            localStorage.removeItem(PENDING_KEY);
+            // Monitor Firebase connection status (attach once)
+            if (!connListenerAttached) {
+                connListenerAttached = true;
+                db.ref('.info/connected').on('value', snap => {
+                    isConnected = !!snap.val();
+                    if (isConnected) {
+                        if (cloudLoaded && getPendingSections().length > 0) {
+                            flushPendingSync(true);
+                        } else if (cloudLoaded) {
                             updateSyncBadge('ONLINE');
-                            showToast('Offline දත්ත ස්වයංක්‍රීයව Cloud වෙත Sync විය!', 'success');
-                        }).catch(() => updateSyncBadge('OFFLINE'));
+                        }
                     } else {
-                        updateSyncBadge('ONLINE');
+                        updateSyncBadge('OFFLINE');
                     }
-                } else {
-                    updateSyncBadge('OFFLINE');
-                }
-            });
+                });
+            }
 
             // Real-time listener on tharindu_pro_data
             if (!dbListenerAttached) {
@@ -1583,20 +1856,45 @@
                 updateSyncBadge('SYNCING');
                 dbRef.on('value', snap => {
                     const val = snap.val();
+                    const firstLoad = !cloudLoaded;
+                    cloudLoaded = true;
+                    const pending = getPendingSections();
+
                     if (!val) {
                         checkLegacyMigration(true);
                     } else {
                         document.getElementById('migration-banner').classList.add('hidden');
-                        if (localStorage.getItem(PENDING_KEY) !== 'true') {
-                            state = normalizeState(val);
+                        const remoteState = normalizeState(val);
+                        if (pending.length === 0) {
+                            state = remoteState;
+                            try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+                        } else if (!pending.includes('__FULL__')) {
+                            // Smart section-level merge: accept remote updates for untouched sections, preserve local unsynced sections
+                            const merged = { ...remoteState };
+                            pending.forEach(sec => {
+                                if (state[sec] !== undefined) merged[sec] = state[sec];
+                            });
+                            state = merged;
                             try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (e) {}
                         }
                     }
-                    if (isConnected) updateSyncBadge('ONLINE');
+
+                    if (isConnected && getPendingSections().length > 0) {
+                        flushPendingSync(true);
+                    } else if (isConnected) {
+                        updateSyncBadge('ONLINE');
+                    }
+
                     renderRatesBar();
                     renderTourTipsInputs();
                     syncBankPlanInputs();
                     renderAll();
+
+                    // Only fetch online exchange rates AFTER initial cloud snapshot has loaded
+                    if (firstLoad && !liveRatesFetchedOnce) {
+                        liveRatesFetchedOnce = true;
+                        fetchLiveRates(false);
+                    }
                 }, err => {
                     showToast('Firebase Permission Error: ' + (err.code || err.message), 'error');
                     updateSyncBadge('OFFLINE');
@@ -1624,7 +1922,6 @@
                 document.getElementById('header-user-email').textContent = user.email || 'User';
                 initAppUI();
                 startCloudSync();
-                fetchLiveRates(false);
             } else {
                 shell.classList.add('hidden');
                 gate.classList.remove('hidden', 'login-fade-out');
@@ -1700,7 +1997,7 @@
 
         function updateRate(code, val) {
             state.rates[code] = parseFloat(val) || 0;
-            saveStateToCloud();
+            saveStateToCloud(['rates']);
             renderAll();
         }
 
@@ -1712,13 +2009,20 @@
                 if (!res.ok) throw new Error('HTTP');
                 const json = await res.json();
                 if (json && json.rates) {
+                    let changed = false;
                     getAllCurrencies().forEach(c => {
                         if (json.rates[c.code] > 0) {
-                            state.rates[c.code] = parseFloat((1 / json.rates[c.code]).toFixed(2));
+                            const nextRate = parseFloat((1 / json.rates[c.code]).toFixed(2));
+                            if (state.rates[c.code] !== nextRate) {
+                                state.rates[c.code] = nextRate;
+                                changed = true;
+                            }
                         }
                     });
                     renderRatesBar();
-                    if (currentUser && isConnected) saveStateToCloud();
+                    if (currentUser && isConnected && cloudLoaded && (changed || isManual)) {
+                        saveStateToCloud(['rates']);
+                    }
                     badge.textContent = `Live: ${nowTimestamp()}`;
                     badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
                     if (isManual) showToast('Live Exchange Rates යාවත්කාලීන විය!', 'success');
@@ -1756,7 +2060,7 @@
             if (getAllCurrencies().some(c => c.code === code)) { showToast(`${code} දැනටමත් ඇත.`, 'warn'); return; }
             state.customCurrencies.push({ code, name, symbol, isDefault: false });
             state.rates[code] = rate;
-            saveStateToCloud();
+            saveStateToCloud(['customCurrencies', 'rates']);
             closeModal('modal-currency');
             renderRatesBar();
             renderTourTipsInputs();
@@ -1802,6 +2106,11 @@
             setTimeout(() => document.getElementById('pwd-input').focus(), 100);
         }
 
+        function requestDeleteTour(id) {
+            const t = state.tours.find(x => x.id === id);
+            requestPasswordAction('DEL_TOUR', id, `Delete Tour: ${t ? t.name : id}?`);
+        }
+
         function confirmPasswordAction() {
             if (document.getElementById('pwd-input').value !== ADMIN_PWD) {
                 showToast('වැරදි මුරපදයකි! (Wrong Password)', 'error');
@@ -1809,49 +2118,69 @@
             }
             const reason = document.getElementById('pwd-reason').value.trim();
             const { type, payload } = pendingPwdAction || {};
+            let syncSections = ['deleteLogs'];
 
             if (type === 'RESET_SYSTEM') {
                 const logs = state.deleteLogs;
                 state = getDefaultState();
                 state.deleteLogs = logs;
                 addDeleteLog('SYSTEM_RESET', 'Reset entire database', reason);
+                syncSections = '__FULL__';
             } else if (type === 'DEL_EBOOK') {
                 const x = state.ebook.find(i => i.id === payload);
-                if (x) { state.ebook = state.ebook.filter(i => i.id !== payload); addDeleteLog('E-BOOK', `Deleted ${x.type}: ${x.desc} (Rs.${fmt(x.amount)})`, reason); }
+                if (x) { state.ebook = state.ebook.filter(i => i.id !== payload); addDeleteLog('E-BOOK', `Deleted ${x.type}: ${x.desc} (Rs.${fmt(x.amount)})`, reason); syncSections.push('ebook'); }
             } else if (type === 'DEL_TOUR') {
                 const x = state.tours.find(i => i.id === payload);
-                if (x) { state.tours = state.tours.filter(i => i.id !== payload); addDeleteLog('TOUR', `Deleted Tour: ${x.name}`, reason); }
+                if (x) { state.tours = state.tours.filter(i => i.id !== payload); addDeleteLog('TOUR', `Deleted Tour: ${x.name}`, reason); syncSections.push('tours'); }
+            } else if (type === 'DEL_TOUR_PAY') {
+                const t = state.tours.find(i => i.id === payload.tourId);
+                if (t && Array.isArray(t.payments) && t.payments[payload.idx]) {
+                    const p = t.payments[payload.idx];
+                    t.payments.splice(payload.idx, 1);
+                    addDeleteLog('TOUR_PAY', `Deleted Tour Payment from ${t.name} (${p.date} • Rs.${fmt(p.amount)})`, reason);
+                    syncSections.push('tours');
+                }
             } else if (type === 'DEL_CURRENCY') {
                 state.customCurrencies = state.customCurrencies.filter(c => c.code !== payload);
                 addDeleteLog('CURRENCY', `Removed custom currency: ${payload}`, reason);
                 renderRatesBar(); renderTourTipsInputs();
+                syncSections.push('customCurrencies');
             } else if (type === 'DEL_FX') {
                 const x = state.vaultExchanges.find(i => i.id === payload);
-                if (x) { state.vaultExchanges = state.vaultExchanges.filter(i => i.id !== payload); addDeleteLog('VAULT', `Deleted ${x.type}: ${x.amount} ${x.currency}`, reason); }
+                if (x) { state.vaultExchanges = state.vaultExchanges.filter(i => i.id !== payload); addDeleteLog('VAULT', `Deleted ${x.type}: ${x.amount} ${x.currency}`, reason); syncSections.push('vaultExchanges'); }
             } else if (type === 'DEL_WITHDRAW') {
                 const x = state.withdraws.find(i => i.id === payload);
-                if (x) { state.withdraws = state.withdraws.filter(i => i.id !== payload); addDeleteLog('WITHDRAWAL', `Deleted: ${x.reason} (Rs.${fmt(x.amount)})`, reason); }
+                if (x) { state.withdraws = state.withdraws.filter(i => i.id !== payload); addDeleteLog('WITHDRAWAL', `Deleted: ${x.reason} (Rs.${fmt(x.amount)})`, reason); syncSections.push('withdraws'); }
             } else if (type === 'DEL_LOAN_GIVEN') {
                 const x = state.loansGiven.find(i => i.id === payload);
-                if (x) { state.loansGiven = state.loansGiven.filter(i => i.id !== payload); addDeleteLog('LOAN_GIVEN', `Deleted Loan to ${x.name} (Rs.${fmt(x.amount)})`, reason); }
+                if (x) { state.loansGiven = state.loansGiven.filter(i => i.id !== payload); addDeleteLog('LOAN_GIVEN', `Deleted Loan to ${x.name} (Rs.${fmt(x.amount)})`, reason); syncSections.push('loansGiven'); }
             } else if (type === 'DEL_LG_REPAY') {
                 const l = state.loansGiven.find(i => i.id === payload.loanId);
                 if (l && l.payments[payload.idx]) {
                     const p = l.payments[payload.idx];
                     l.payments.splice(payload.idx, 1);
                     addDeleteLog('LOAN_REPAY', `Deleted Repayment from ${l.name} (Rs.${fmt(p.amount)})`, reason);
+                    syncSections.push('loansGiven');
                 }
             } else if (type === 'DEL_MY_LOAN') {
                 const x = state.myLoans.find(i => i.id === payload);
-                if (x) { state.myLoans = state.myLoans.filter(i => i.id !== payload); addDeleteLog('MY_LOAN', `Deleted My Loan: ${x.lender} (Rs.${fmt(x.totalAmount)})`, reason); }
+                if (x) { state.myLoans = state.myLoans.filter(i => i.id !== payload); addDeleteLog('MY_LOAN', `Deleted My Loan: ${x.lender} (Rs.${fmt(x.totalAmount)})`, reason); syncSections.push('myLoans'); }
+            } else if (type === 'DEL_ML_PAY') {
+                const l = state.myLoans.find(i => i.id === payload.loanId);
+                if (l && Array.isArray(l.payments) && l.payments[payload.idx]) {
+                    const p = l.payments[payload.idx];
+                    l.payments.splice(payload.idx, 1);
+                    addDeleteLog('MY_LOAN_PAY', `Deleted Installment of ${l.lender} (${p.date} • Rs.${fmt(p.amount)})`, reason);
+                    syncSections.push('myLoans');
+                }
             } else if (type === 'DEL_BANK_DEP') {
                 const x = state.bankDeposits.find(i => i.id === payload);
-                if (x) { state.bankDeposits = state.bankDeposits.filter(i => i.id !== payload); addDeleteLog('BANK_BOOK', `Deleted Deposit ${x.forMonth} (Rs.${fmt(x.amount)})`, reason); }
+                if (x) { state.bankDeposits = state.bankDeposits.filter(i => i.id !== payload); addDeleteLog('BANK_BOOK', `Deleted Deposit ${x.forMonth} (Rs.${fmt(x.amount)})`, reason); syncSections.push('bankDeposits'); }
             }
 
             closeModal('modal-password');
             pendingPwdAction = null;
-            saveStateToCloud();
+            saveStateToCloud(syncSections);
             renderAll();
             showToast('මකා දමන ලදී (Deleted & Logged)', 'info');
         }
@@ -1874,66 +2203,148 @@
             });
             return total;
         }
-        function getVaultSummary() {
-            const rec = {}, ex = {}, notesNet = {}, history = {};
-            getAllCurrencies().forEach(c => { rec[c.code] = 0; ex[c.code] = 0; notesNet[c.code] = {}; history[c.code] = []; });
+        function clonePositiveNotes(map) {
+            const out = {};
+            Object.entries(map || {}).forEach(([k, cnt]) => {
+                const c = parseInt(cnt, 10) || 0;
+                if (c !== 0) out[k] = c;
+            });
+            return out;
+        }
+
+        function buildCurrencyHistory() {
+            const allCurrs = getAllCurrencies();
+            const validCodes = new Set(allCurrs.map(c => c.code));
+            const events = [];
 
             state.tours.forEach(t => {
                 const tips = toObj(t.tips, {});
                 const tNotes = normalizeTipNotes(t.tipNotes);
-                getAllCurrencies().forEach(c => {
+                allCurrs.forEach(c => {
                     const amt = Number(tips[c.code.toLowerCase()] || tips[c.code] || 0);
                     if (amt > 0) {
-                        rec[c.code] += amt;
-                        const cNotes = tNotes[c.code] || {};
-                        Object.entries(cNotes).forEach(([k, cnt]) => {
-                            notesNet[c.code][k] = (notesNet[c.code][k] || 0) + (parseInt(cnt, 10) || 0);
-                        });
-                        history[c.code].push({
+                        events.push({
+                            uid: `tour_${t.id}_${c.code}`,
                             date: t.start || '',
-                            source: `Tour Tip: ${t.name || ''}`,
+                            sortPriority: 1,
+                            sortId: Number(t.id || 0),
+                            type: 'TOUR_TIP',
+                            currency: c.code,
+                            symbol: c.symbol,
                             sign: '+',
                             amount: amt,
-                            notes: cNotes
+                            rate: 0,
+                            lkrAmount: 0,
+                            source: `Tour Tip: ${t.name || ''}`,
+                            note: t.notes || '',
+                            notes: tNotes[c.code] || {},
+                            tourId: t.id,
+                            editId: null
                         });
                     }
                 });
             });
 
             state.vaultExchanges.forEach(fx => {
-                if (rec[fx.currency] === undefined) return;
+                if (!validCodes.has(fx.currency)) return;
+                const cObj = getCurrencyObj(fx.currency);
                 const amt = Number(fx.amount || 0);
-                const fNotes = normalizeNotesMap(fx.notes);
-                if (fx.type === 'DEPOSIT') {
-                    rec[fx.currency] += amt;
-                    Object.entries(fNotes).forEach(([k, cnt]) => {
-                        notesNet[fx.currency][k] = (notesNet[fx.currency][k] || 0) + (parseInt(cnt, 10) || 0);
+                if (amt <= 0) return;
+                const isEx = fx.type === 'EXCHANGE';
+                events.push({
+                    uid: `fx_${fx.id}`,
+                    date: fx.date || '',
+                    sortPriority: isEx ? 3 : 2,
+                    sortId: Number(fx.id || 0),
+                    type: isEx ? 'EXCHANGE' : 'DEPOSIT',
+                    currency: fx.currency,
+                    symbol: cObj.symbol,
+                    sign: isEx ? '-' : '+',
+                    amount: amt,
+                    rate: isEx ? Number(fx.rate || 0) : 0,
+                    lkrAmount: isEx ? Number(fx.lkrAmount || (amt * Number(fx.rate || 0))) : 0,
+                    source: isEx ? 'LKR වලට මාරු කිරීම (Exchange)' : 'අමතර තැන්පතුව (Deposit)',
+                    note: fx.note || '',
+                    notes: normalizeNotesMap(fx.notes),
+                    tourId: null,
+                    editId: fx.id
+                });
+            });
+
+            // Sort oldest -> newest so running balance & banknote snapshots are exact
+            events.sort((a, b) => {
+                const dCmp = (a.date || '').localeCompare(b.date || '');
+                if (dCmp !== 0) return dCmp;
+                if (a.sortPriority !== b.sortPriority) return a.sortPriority - b.sortPriority;
+                return a.sortId - b.sortId;
+            });
+
+            const runBal = {};
+            const runNotes = {};
+            allCurrs.forEach(c => { runBal[c.code] = 0; runNotes[c.code] = {}; });
+
+            events.forEach(ev => {
+                const c = ev.currency;
+                ev.beforeBal = parseFloat((runBal[c] || 0).toFixed(2));
+                ev.beforeNotes = clonePositiveNotes(runNotes[c]);
+
+                if (ev.sign === '+') {
+                    runBal[c] = parseFloat(((runBal[c] || 0) + ev.amount).toFixed(2));
+                    Object.entries(ev.notes || {}).forEach(([k, cnt]) => {
+                        runNotes[c][k] = (runNotes[c][k] || 0) + (parseInt(cnt, 10) || 0);
                     });
-                    history[fx.currency].push({
-                        date: fx.date || '',
-                        source: `Vault Deposit${fx.note ? ': ' + fx.note : ''}`,
-                        sign: '+',
-                        amount: amt,
-                        notes: fNotes
-                    });
-                } else if (fx.type === 'EXCHANGE') {
-                    ex[fx.currency] += amt;
-                    Object.entries(fNotes).forEach(([k, cnt]) => {
-                        notesNet[fx.currency][k] = (notesNet[fx.currency][k] || 0) - (parseInt(cnt, 10) || 0);
-                    });
-                    history[fx.currency].push({
-                        date: fx.date || '',
-                        source: `Exchanged to LKR${fx.note ? ': ' + fx.note : ''}`,
-                        sign: '-',
-                        amount: amt,
-                        notes: fNotes
+                } else {
+                    runBal[c] = parseFloat(((runBal[c] || 0) - ev.amount).toFixed(2));
+                    Object.entries(ev.notes || {}).forEach(([k, cnt]) => {
+                        runNotes[c][k] = (runNotes[c][k] || 0) - (parseInt(cnt, 10) || 0);
                     });
                 }
+
+                ev.afterBal = runBal[c];
+                ev.afterNotes = clonePositiveNotes(runNotes[c]);
+
+                // Capture snapshot of ALL currencies in the vault immediately after this event
+                const snap = {};
+                allCurrs.forEach(co => {
+                    const b = parseFloat((runBal[co.code] || 0).toFixed(2));
+                    const n = clonePositiveNotes(runNotes[co.code]);
+                    if (Math.abs(b) > 0.009 || Object.keys(n).length > 0) {
+                        snap[co.code] = { code: co.code, name: co.name, symbol: co.symbol, balance: b, notes: n };
+                    }
+                });
+                ev.vaultSnapshot = snap;
+            });
+
+            return events.reverse(); // Newest first for display
+        }
+
+        function getVaultSummary() {
+            const rec = {}, ex = {}, notesNet = {}, history = {};
+            const allCurrs = getAllCurrencies();
+            allCurrs.forEach(c => { rec[c.code] = 0; ex[c.code] = 0; notesNet[c.code] = {}; history[c.code] = []; });
+
+            const fullHistory = buildCurrencyHistory();
+            cachedCurrencyHistory = fullHistory;
+
+            fullHistory.forEach(ev => {
+                if (rec[ev.currency] === undefined) return;
+                if (ev.sign === '+') {
+                    rec[ev.currency] += ev.amount;
+                    Object.entries(ev.notes || {}).forEach(([k, cnt]) => {
+                        notesNet[ev.currency][k] = (notesNet[ev.currency][k] || 0) + (parseInt(cnt, 10) || 0);
+                    });
+                } else {
+                    ex[ev.currency] += ev.amount;
+                    Object.entries(ev.notes || {}).forEach(([k, cnt]) => {
+                        notesNet[ev.currency][k] = (notesNet[ev.currency][k] || 0) - (parseInt(cnt, 10) || 0);
+                    });
+                }
+                history[ev.currency].push(ev);
             });
 
             let totalLiveLkr = 0;
             const summary = {};
-            getAllCurrencies().forEach(c => {
+            allCurrs.forEach(c => {
                 const held = rec[c.code] - ex[c.code];
                 const rate = Number(state.rates[c.code] || 0);
                 const liveLkr = held * rate;
@@ -1951,7 +2362,6 @@
                     }
                 });
                 const untrackedAmount = parseFloat((held - trackedTotal).toFixed(2));
-                history[c.code].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
                 summary[c.code] = {
                     ...c,
@@ -2166,7 +2576,8 @@
         // ==========================================
         // 11. TAB 2: MASTER E-BOOK
         // ==========================================
-        function saveEbookEntry() {
+        function saveEbookEntry(force = false) {
+            if (!force && !guardDoubleClick('saveEbook')) return;
             const editId = document.getElementById('eb-edit-id').value;
             const date = document.getElementById('eb-date').value || todayStr();
             const type = document.getElementById('eb-type').value;
@@ -2176,13 +2587,28 @@
             const desc = document.getElementById('eb-desc').value.trim() || category;
             if (amount <= 0) { showToast('වලංගු මුදලක් ඇතුළත් කරන්න.', 'error'); return; }
 
+            if (!editId && !force) {
+                const dup = state.ebook.find(x => x.date === date && x.type === type && Math.abs(Number(x.amount || 0) - amount) < 0.01 && (x.desc || '').toLowerCase() === desc.toLowerCase());
+                if (dup) {
+                    openConfirmModal(
+                        '⚠️ සමාන සටහනක් දැනටමත් ඇත (Duplicate Warning)',
+                        `${date} දිනට "${desc}" ලෙස Rs. ${fmt(amount)} ක සටහනක් දැනටමත් E-Book හි ඇත.
+
+මෙය නැවතත් Save කිරීමට අවශ්‍යද?`,
+                        () => saveEbookEntry(true),
+                        'ඔව්, නැවත Save කරන්න'
+                    );
+                    return;
+                }
+            }
+
             if (editId) {
                 const idx = state.ebook.findIndex(x => String(x.id) === String(editId));
                 if (idx !== -1) state.ebook[idx] = { ...state.ebook[idx], date, type, category, amount, method, desc };
             } else {
                 state.ebook.unshift({ id: Date.now(), date, type, category, amount, method, desc });
             }
-            resetEbookForm(); saveStateToCloud(); renderAll();
+            resetEbookForm(); saveStateToCloud(['ebook']); renderAll();
             showToast('E-Book සටහන සුරැකුණි!', 'success');
         }
         function editEbookEntry(id) {
@@ -2211,7 +2637,7 @@
         function toggleVerifyMark(key) {
             if (state.verifiedMarks[key]) delete state.verifiedMarks[key];
             else state.verifiedMarks[key] = true;
-            saveStateToCloud(); renderEbook();
+            saveStateToCloud(['verifiedMarks']); renderEbook();
         }
         function renderEbook() {
             const q = document.getElementById('eb-search').value.trim().toLowerCase();
@@ -2240,8 +2666,8 @@
                 return `<tr class="${m ? 'bg-emerald-50' : ''}">
                     <td class="p-2.5 text-center"><button onclick="toggleVerifyMark('${r.key}')" class="w-6 h-6 rounded-lg font-bold text-xs ${m ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-400'}">${m ? '✓' : ''}</button></td>
                     <td class="p-2.5 whitespace-nowrap">${r.date}</td>
-                    <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.income > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.source}</span></td>
-                    <td class="p-2.5">${r.desc}</td>
+                    <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.income > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${escHtml(r.source)}</span></td>
+                    <td class="p-2.5">${escHtml(r.desc)}</td>
                     <td class="p-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">${r.income > 0 ? '+' + fmt(r.income) : '-'}</td>
                     <td class="p-2.5 text-right font-bold text-rose-600 whitespace-nowrap">${r.expense > 0 ? '-' + fmt(r.expense) : '-'}</td>
                     <td class="p-2.5 text-right font-extrabold whitespace-nowrap">${fmt(r.runningBalance)}</td>
@@ -2385,7 +2811,8 @@
             document.getElementById('t-days').value = days;
             document.getElementById('t-bata').value = (daily * days).toFixed(2);
         }
-        function saveTour() {
+        function saveTour(force = false) {
+            if (!force && !guardDoubleClick('saveTour')) return;
             const editId = document.getElementById('t-edit-id').value;
             const name = document.getElementById('t-name').value.trim();
             if (!name) { showToast('Tour Name ඇතුළත් කරන්න.', 'error'); return; }
@@ -2413,13 +2840,29 @@
                 notes: document.getElementById('t-notes').value.trim(),
                 name, tips, tipNotes
             };
+
+            if (!editId && !force) {
+                const dup = state.tours.find(x => x.start === obj.start && x.end === obj.end && (x.name || '').toLowerCase() === name.toLowerCase() && Math.abs(getTourIncomeVal(x) - obj.tourIncome) < 0.01);
+                if (dup) {
+                    openConfirmModal(
+                        '⚠️ සමාන ටුවර් එකක් දැනටමත් ඇත (Duplicate Tour)',
+                        `${obj.start} දිනට "${name}" නමින් සමාන ටුවර් එකක් දැනටමත් ඇතුළත් කර ඇත.
+
+මෙය නැවතත් Save කිරීමට අවශ්‍යද?`,
+                        () => saveTour(true),
+                        'ඔව්, නැවත Save කරන්න'
+                    );
+                    return;
+                }
+            }
+
             if (editId) {
                 const idx = state.tours.findIndex(x => String(x.id) === String(editId));
                 if (idx !== -1) state.tours[idx] = { ...state.tours[idx], ...obj };
             } else {
                 state.tours.unshift({ id: Date.now(), payments: [], ...obj });
             }
-            resetTourForm(); saveStateToCloud(); renderAll();
+            resetTourForm(); saveStateToCloud(['tours']); renderAll();
             showToast('Tour සුරැකුණි!', 'success');
         }
         function editTour(id) {
@@ -2479,13 +2922,14 @@
             openModal('modal-tour-pay');
         }
         function saveTourPayment() {
+            if (!guardDoubleClick('saveTourPayment')) return;
             const id = Number(document.getElementById('tp-tour-id').value);
             const t = state.tours.find(x => x.id === id);
             const amount = parseFloat(document.getElementById('tp-amount').value || 0);
             if (!t || amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
             if (!Array.isArray(t.payments)) t.payments = [];
             t.payments.push({ date: document.getElementById('tp-date').value || todayStr(), amount, note: document.getElementById('tp-note').value.trim() });
-            saveStateToCloud(); closeModal('modal-tour-pay'); renderAll();
+            saveStateToCloud(['tours']); closeModal('modal-tour-pay'); renderAll();
             showToast('Tour payment saved!', 'success');
         }
         function renderTours() {
@@ -2506,22 +2950,26 @@
                     }
                 });
                 if (Number(t.tips?.lkr || 0) > 0) tipsArr.push(`<b>Rs.${t.tips.lkr}</b>`);
+                const extraPayHtml = toArr(t.payments).map((p, idx) => `<div class="flex items-center justify-end gap-1 text-[10px] text-slate-600 mt-0.5">
+                    <span>+${fmt(p.amount)} (${p.date || ''})</span>
+                    <button onclick="requestPasswordAction('DEL_TOUR_PAY', {tourId:${t.id}, idx:${idx}}, 'මෙම ටුවර් ගෙවීම (Rs.${fmt(p.amount)}) මකා දමන්නද?')" class="text-rose-600 font-bold hover:text-rose-800 no-print" title="මෙම ගෙවීම මකන්න">✕</button>
+                </div>`).join('');
                 return `<tr class="hover:bg-slate-50">
                     <td class="p-2.5 whitespace-nowrap">${t.start || '-'}</td>
                     <td class="p-2.5 whitespace-nowrap">${t.end || '-'}</td>
                     <td class="p-2.5 text-center font-bold">${t.days || 1}</td>
-                    <td class="p-2.5"><div class="font-bold">${t.name}</div><div class="text-[11px] text-slate-500">${t.notes || ''}</div></td>
+                    <td class="p-2.5"><div class="font-bold">${escHtml(t.name)}</div><div class="text-[11px] text-slate-500">${escHtml(t.notes || '')}</div></td>
                     <td class="p-2.5 text-right whitespace-nowrap"><div class="text-[11px] text-slate-500">${fmt(t.dailyBata || 0)}/d</div><div class="font-bold text-emerald-700">${fmt(t.bata)}</div></td>
                     <td class="p-2.5 text-right font-bold text-blue-700 whitespace-nowrap">${fmt(inc)}</td>
                     <td class="p-2.5 text-right text-rose-600 whitespace-nowrap">${fmt(t.exp)}</td>
-                    <td class="p-2.5 text-right font-bold whitespace-nowrap">${fmt(paid)}</td>
+                    <td class="p-2.5 text-right whitespace-nowrap"><div class="font-bold">${fmt(paid)}</div>${extraPayHtml}</td>
                     <td class="p-2.5 text-right font-extrabold ${bal > 0 ? 'text-rose-600' : 'text-emerald-600'} whitespace-nowrap">${fmt(bal)}</td>
                     <td class="p-2.5 text-xs text-amber-800">${tipsArr.join(', ') || '-'}</td>
                     <td class="p-2.5 text-center whitespace-nowrap no-print">
                         <div class="flex justify-center gap-1">
                             ${bal > 0 ? `<button onclick="openTourPayModal(${t.id})" class="px-2 py-1 bg-emerald-600 text-white rounded text-[11px] font-bold">+ Pay</button>` : ''}
                             <button onclick="editTour(${t.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[11px] font-bold">✏️</button>
-                            <button onclick="requestPasswordAction('DEL_TOUR', ${t.id}, 'Delete Tour: ${t.name.replace(/'/g, '')}?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-[11px] font-bold">🗑️</button>
+                            <button onclick="requestDeleteTour(${t.id})" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-[11px] font-bold">🗑️</button>
                         </div>
                     </td>
                 </tr>`;
@@ -2664,7 +3112,8 @@
             calcFxLkr();
         }
         function calcFxLkr() { document.getElementById('fx-lkr-preview').textContent = `Rs. ${fmt((parseFloat(document.getElementById('fx-amount').value || 0)) * (parseFloat(document.getElementById('fx-rate').value || 0)))}`; }
-        function saveFxAction() {
+        function saveFxAction(force = false) {
+            if (!force && !guardDoubleClick('saveFx')) return;
             const mode = document.getElementById('fx-mode').value;
             const editId = document.getElementById('fx-edit-id').value;
             const date = document.getElementById('fx-date').value || todayStr();
@@ -2673,9 +3122,57 @@
             const note = document.getElementById('fx-note').value.trim();
             if (amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
             const rate = mode === 'EXCHANGE' ? parseFloat(document.getElementById('fx-rate').value || 0) : 0;
+            if (mode === 'EXCHANGE' && rate <= 0) { showToast('වලංගු Exchange Rate එකක් ඇතුළත් කරන්න.', 'error'); return; }
             const lkrAmount = mode === 'EXCHANGE' ? amount * rate : 0;
             const cleanedNotes = normalizeNotesMap(fxDraftNotes);
             const notes = (Object.keys(cleanedNotes).length > 0 && Math.abs(calcNotesTotal(cleanedNotes) - amount) < 0.01) ? cleanedNotes : {};
+
+            if (!force) {
+                const warnings = [];
+                if (mode === 'EXCHANGE') {
+                    const { summary } = getVaultSummary();
+                    const d = summary[currency];
+                    let availBal = Number(d?.held || 0);
+                    const availNotes = { ...(d?.notes || {}) };
+                    if (editId) {
+                        const oldFx = state.vaultExchanges.find(x => String(x.id) === String(editId));
+                        if (oldFx && oldFx.currency === currency && oldFx.type === 'EXCHANGE') {
+                            availBal += Number(oldFx.amount || 0);
+                            Object.entries(normalizeNotesMap(oldFx.notes)).forEach(([k, cnt]) => {
+                                availNotes[k] = (availNotes[k] || 0) + cnt;
+                            });
+                        }
+                    }
+                    if (amount > availBal + 0.009) {
+                        warnings.push(`• ගබඩාවේ දැනට ඇති ${currency} ශේෂය (${fmt(availBal)}) ට වඩා වැඩි මුදලක් (${fmt(amount)}) මාරු කිරීමට යයි! එවිට ශේෂය සෘණ (-) වේ.`);
+                    }
+                    const cObj = getCurrencyObj(currency);
+                    Object.entries(notes).forEach(([k, cnt]) => {
+                        const have = parseInt(availNotes[k] || 0, 10);
+                        if (cnt > have) {
+                            warnings.push(`• ${cObj.symbol}${decodeNoteKey(k)} නෝට්ටු ගබඩාවේ ඇත්තේ ${have} ක් පමණි (ඔබ තෝරා ඇත්තේ ${cnt} කි).`);
+                        }
+                    });
+                }
+                if (!editId) {
+                    const dup = state.vaultExchanges.find(x => x.date === date && x.type === mode && x.currency === currency && Math.abs(Number(x.amount || 0) - amount) < 0.01 && (x.note || '').toLowerCase() === note.toLowerCase());
+                    if (dup) {
+                        warnings.push(`• ${date} දිනට ${currency} ${fmt(amount)} ක සමාන ${mode} සටහනක් දැනටමත් ඇත (Duplicate).`);
+                    }
+                }
+                if (warnings.length > 0) {
+                    openConfirmModal(
+                        '⚠️ විදේශ මුදල් අනතුරු ඇඟවීම (Vault Warning)',
+                        warnings.join('
+') + '
+
+එසේ තිබියදීත් මෙය Save කිරීමට අවශ්‍යද?',
+                        () => saveFxAction(true),
+                        'ඔව්, Save කරන්න'
+                    );
+                    return;
+                }
+            }
 
             if (editId) {
                 const idx = state.vaultExchanges.findIndex(x => String(x.id) === String(editId));
@@ -2683,7 +3180,7 @@
             } else {
                 state.vaultExchanges.unshift({ id: Date.now(), date, type: mode, currency, amount, rate, lkrAmount, note, notes });
             }
-            saveStateToCloud(); closeModal('modal-fx'); renderAll();
+            saveStateToCloud(['vaultExchanges']); closeModal('modal-fx'); renderAll();
             showToast('Vault updated!', 'success');
         }
         function openVaultNotesModal(code) {
@@ -2735,13 +3232,16 @@
 
             document.getElementById('vn-history-body').innerHTML = (d.noteHistory || []).map(h => {
                 const nTxt = formatNotesSummary(h.notes, d.symbol);
+                const afterNotesTxt = formatNotesSummary(h.afterNotes, d.symbol);
                 return `<tr class="hover:bg-slate-50">
                     <td class="p-2 whitespace-nowrap">${h.date || '-'}</td>
-                    <td class="p-2 font-semibold">${h.source}</td>
-                    <td class="p-2 text-right font-bold whitespace-nowrap ${h.sign === '+' ? 'text-emerald-700' : 'text-rose-600'}">${h.sign}${d.symbol} ${fmt(h.amount)}</td>
-                    <td class="p-2 font-bold text-amber-900">${nTxt || '<span class="text-slate-400 font-normal">-</span>'}</td>
+                    <td class="p-2"><div class="font-semibold">${escHtml(h.source)}</div>${h.note ? `<div class="text-[10px] text-slate-500">${escHtml(h.note)}</div>` : ''}</td>
+                    <td class="p-2 text-right whitespace-nowrap"><div class="font-bold ${h.sign === '+' ? 'text-emerald-700' : 'text-rose-600'}">${h.sign}${d.symbol} ${fmt(h.amount)}</div>${nTxt ? `<div class="text-[10px] font-bold text-amber-900">${nTxt}</div>` : ''}</td>
+                    <td class="p-2 text-right whitespace-nowrap font-semibold text-amber-800">${h.type === 'EXCHANGE' ? 'Rs. ' + fmt(h.rate) : '-'}</td>
+                    <td class="p-2 text-right whitespace-nowrap font-bold text-emerald-700">${h.type === 'EXCHANGE' ? 'Rs. ' + fmt(h.lkrAmount) : '-'}</td>
+                    <td class="p-2 whitespace-nowrap"><div class="font-extrabold text-indigo-700">${d.symbol} ${fmt(h.afterBal)}</div>${afterNotesTxt ? `<div class="text-[10px] text-slate-600">${afterNotesTxt}</div>` : ''}</td>
                 </tr>`;
-            }).join('') || `<tr><td colspan="4" class="p-4 text-center text-slate-400">ගනුදෙනු ඉතිහාසයක් නොමැත.</td></tr>`;
+            }).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">ගනුදෙනු ඉතිහාසයක් නොමැත.</td></tr>`;
 
             openModal('modal-vault-notes');
         }
@@ -2814,41 +3314,204 @@
                 <td class="p-3 text-center no-print">${!d.isDefault ? `<button onclick="event.stopPropagation(); requestPasswordAction('DEL_CURRENCY', '${d.code}', 'Remove ${d.code}?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>` : '<span class="text-[10px] text-slate-400">Default</span>'}</td>
             </tr>`).join('');
             document.getElementById('vault-total').textContent = `Rs. ${fmt(totalLiveLkr)}`;
-            document.getElementById('fx-history-body').innerHTML = state.vaultExchanges.map(fx => {
-                const cObj = getCurrencyObj(fx.currency);
-                const nTxt = formatNotesSummary(fx.notes, cObj.symbol);
+
+            // Sync Currency filter options for History without resetting selection
+            const fxhCurr = document.getElementById('fxh-curr');
+            if (fxhCurr) {
+                const prev = fxhCurr.value || 'ALL';
+                const opts = `<option value="ALL">සියලුම මුදල් (All Currencies)</option>` +
+                    getAllCurrencies().map(c => `<option value="${c.code}">${c.code} (${c.symbol}) - ${c.name}</option>`).join('');
+                fxhCurr.innerHTML = opts;
+                if ([...fxhCurr.options].some(o => o.value === prev)) fxhCurr.value = prev;
+            }
+            renderVaultHistory();
+        }
+
+        function renderVaultHistory() {
+            const currFilter = document.getElementById('fxh-curr')?.value || 'ALL';
+            const typeFilter = document.getElementById('fxh-type')?.value || 'ALL';
+            const periodFilter = document.getElementById('fxh-period')?.value || 'ALL_TIME';
+            const q = (document.getElementById('fxh-search')?.value || '').trim().toLowerCase();
+
+            const list = cachedCurrencyHistory.filter(ev => {
+                if (currFilter !== 'ALL' && ev.currency !== currFilter) return false;
+                if (typeFilter !== 'ALL' && ev.type !== typeFilter) return false;
+                if (periodFilter === 'GLOBAL' && !matchesFilter(ev.date)) return false;
+                if (q && !`${ev.date} ${ev.currency} ${ev.source} ${ev.note} ${ev.type}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            let inCount = 0, inForeign = 0, exCount = 0, exForeign = 0, totalLkr = 0;
+            list.forEach(ev => {
+                if (ev.sign === '+') { inCount++; inForeign += ev.amount; }
+                else { exCount++; exForeign += ev.amount; totalLkr += ev.lkrAmount; }
+            });
+
+            const cObjSel = currFilter !== 'ALL' ? getCurrencyObj(currFilter) : null;
+            document.getElementById('fxh-kpi-in').textContent = cObjSel ? `${cObjSel.symbol} ${fmt(inForeign)} (${inCount})` : `${inCount} ගනුදෙනු`;
+            document.getElementById('fxh-kpi-ex').textContent = cObjSel ? `${cObjSel.symbol} ${fmt(exForeign)} (${exCount})` : `${exCount} මාරු කිරීම්`;
+            document.getElementById('fxh-kpi-lkr').textContent = `Rs. ${fmt(totalLkr)}`;
+            if (cObjSel && exForeign > 0) {
+                document.getElementById('fxh-kpi-avg-label').textContent = `${cObjSel.code} සාමාන්‍ය මාරු අනුපාතය`;
+                document.getElementById('fxh-kpi-avg').textContent = `1 ${cObjSel.code} = Rs. ${fmt(totalLkr / exForeign)}`;
+            } else {
+                document.getElementById('fxh-kpi-avg-label').textContent = 'මුළු ඉතිහාස සටහන් (Records)';
+                document.getElementById('fxh-kpi-avg').textContent = `${list.length} සටහන්`;
+            }
+
+            document.getElementById('fx-history-body').innerHTML = list.map(ev => {
+                const nTxt = formatNotesSummary(ev.notes, ev.symbol);
+                const afterNotesTxt = formatNotesSummary(ev.afterNotes, ev.symbol);
+                let badgeCls = 'bg-blue-100 text-blue-800', badgeLbl = 'TOUR TIP';
+                if (ev.type === 'EXCHANGE') { badgeCls = 'bg-amber-100 text-amber-800'; badgeLbl = 'EXCHANGE'; }
+                else if (ev.type === 'DEPOSIT') { badgeCls = 'bg-emerald-100 text-emerald-800'; badgeLbl = 'DEPOSIT'; }
+
+                const editDelBtns = ev.editId
+                    ? `<button onclick="openFxModal('${ev.type}', ${ev.editId})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold" title="Edit">✏️</button>
+                       <button onclick="requestPasswordAction('DEL_FX', ${ev.editId}, 'Delete FX entry?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold" title="Delete">🗑️</button>`
+                    : '';
+
                 return `<tr class="hover:bg-slate-50">
-                    <td class="p-2.5 whitespace-nowrap">${fx.date}</td>
-                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${fx.type === 'EXCHANGE' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${fx.type}</span></td>
-                    <td class="p-2.5 font-bold">${fx.currency}</td>
-                    <td class="p-2.5 text-right"><div class="font-bold">${fmt(fx.amount)}</div>${nTxt ? `<div class="text-[10px] font-bold text-amber-800">${nTxt}</div>` : ''}</td>
-                    <td class="p-2.5 text-right">${fx.type === 'EXCHANGE' ? fmt(fx.rate) : '-'}</td>
-                    <td class="p-2.5 text-right font-bold text-emerald-700">${fx.type === 'EXCHANGE' ? 'Rs. ' + fmt(fx.lkrAmount) : '-'}</td>
-                    <td class="p-2.5">${fx.note || '-'}</td>
-                    <td class="p-2.5 text-center no-print">
-                        <button onclick="openFxModal('${fx.type}', ${fx.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
-                        <button onclick="requestPasswordAction('DEL_FX', ${fx.id}, 'Delete FX entry?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
+                    <td class="p-2.5 whitespace-nowrap font-medium">${ev.date || '-'}</td>
+                    <td class="p-2.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${badgeLbl}</span>
+                        <div class="font-bold text-slate-800 mt-0.5">${escHtml(ev.source)}</div>
+                        ${ev.note ? `<div class="text-[11px] text-slate-500">${escHtml(ev.note)}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 font-extrabold text-slate-800 whitespace-nowrap">${ev.currency} (${ev.symbol})</td>
+                    <td class="p-2.5 text-right whitespace-nowrap">
+                        <div class="font-extrabold ${ev.sign === '+' ? 'text-emerald-700' : 'text-rose-600'}">${ev.sign}${ev.symbol} ${fmt(ev.amount)}</div>
+                        ${nTxt ? `<div class="text-[10px] font-bold text-amber-800">${nTxt}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 text-right whitespace-nowrap font-bold text-amber-800">${ev.type === 'EXCHANGE' ? 'Rs. ' + fmt(ev.rate) : '-'}</td>
+                    <td class="p-2.5 text-right whitespace-nowrap font-extrabold text-emerald-700">${ev.type === 'EXCHANGE' ? 'Rs. ' + fmt(ev.lkrAmount) : '-'}</td>
+                    <td class="p-2.5 whitespace-nowrap">
+                        <div class="text-xs font-bold text-slate-700">${ev.symbol}${fmt(ev.beforeBal)} <span class="text-slate-400">➔</span> <span class="text-indigo-700 font-extrabold">${ev.symbol}${fmt(ev.afterBal)}</span></div>
+                        ${afterNotesTxt ? `<div class="text-[10px] text-slate-600 mt-0.5">නෝට්ටු: ${afterNotesTxt}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 text-center whitespace-nowrap no-print">
+                        <div class="flex justify-center gap-1">
+                            <button onclick="openFxSnapshotModal('${ev.uid}')" class="px-2 py-1 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded text-xs font-bold" title="ඒ වෙලාවේ තිබූ විදිහ බලන්න">👁️ තත්ත්වය</button>
+                            ${editDelBtns}
+                        </div>
                     </td>
                 </tr>`;
-            }).join('') || `<tr><td colspan="8" class="p-4 text-center text-slate-400">No history yet.</td></tr>`;
+            }).join('') || `<tr><td colspan="8" class="p-6 text-center text-slate-400">තෝරාගත් පෙරහනට අනුව විදේශ මුදල් ඉතිහාසයක් නොමැත.</td></tr>`;
+
+            document.getElementById('fx-history-foot').innerHTML = list.length > 0 ? `<tr>
+                <td colspan="3" class="p-2.5 text-right">FILTERED TOTAL (${list.length} records):</td>
+                <td class="p-2.5 text-right">${cObjSel ? `<span class="text-emerald-700">+${fmt(inForeign)}</span> / <span class="text-rose-600">-${fmt(exForeign)}</span>` : '-'}</td>
+                <td class="p-2.5 text-right text-amber-800">${cObjSel && exForeign > 0 ? 'Avg: ' + fmt(totalLkr / exForeign) : '-'}</td>
+                <td class="p-2.5 text-right text-emerald-700 font-extrabold">Rs. ${fmt(totalLkr)}</td>
+                <td colspan="2"></td>
+            </tr>` : '';
+        }
+
+        function openFxSnapshotModal(uid) {
+            const ev = cachedCurrencyHistory.find(x => x.uid === uid);
+            if (!ev) return;
+            const cObj = getCurrencyObj(ev.currency);
+            activeSnapLabel = `${ev.currency}_${ev.date || 'snapshot'}`;
+
+            document.getElementById('snap-title').textContent = `🕰️ ${ev.date || '-'} — එවකට විදේශ මුදල් තිබූ ආකාරය`;
+            document.getElementById('snap-sub').textContent = `${ev.source} (${ev.currency})`;
+
+            const nTxt = formatNotesSummary(ev.notes, ev.symbol);
+            const curLiveRate = Number(state.rates[ev.currency] || 0);
+            let exCompareHtml = '';
+            if (ev.type === 'EXCHANGE') {
+                const diffRate = ev.rate - curLiveRate;
+                const diffLkr = diffRate * ev.amount;
+                exCompareHtml = `
+                    <div class="mt-2.5 pt-2.5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                        <div class="bg-white border border-amber-200 rounded-lg p-2">
+                            <span class="text-[10px] font-bold text-slate-500 block">මාරු කළ LKR අනුපාතය (Rate)</span>
+                            <span class="font-extrabold text-amber-800 text-sm">1 ${ev.currency} = Rs. ${fmt(ev.rate)}</span>
+                        </div>
+                        <div class="bg-white border border-emerald-200 rounded-lg p-2">
+                            <span class="text-[10px] font-bold text-slate-500 block">අතට ලැබුණු මුළු LKR මුදල</span>
+                            <span class="font-extrabold text-emerald-700 text-sm">Rs. ${fmt(ev.lkrAmount)}</span>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-2">
+                            <span class="text-[10px] font-bold text-slate-500 block">අද Live Rate (Rs. ${fmt(curLiveRate)}) සමඟ වෙනස</span>
+                            <span class="font-extrabold ${diffLkr >= 0 ? 'text-emerald-700' : 'text-rose-600'} text-sm">${diffLkr >= 0 ? '+' : ''}Rs. ${fmt(diffLkr)}</span>
+                        </div>
+                    </div>`;
+            }
+
+            document.getElementById('snap-tx-box').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-800">${escHtml(ev.source)}</span>
+                        ${ev.note ? `<p class="text-xs text-slate-600 mt-0.5">සටහන: ${escHtml(ev.note)}</p>` : ''}
+                    </div>
+                    <div class="text-right">
+                        <span class="text-base font-extrabold ${ev.sign === '+' ? 'text-emerald-700' : 'text-rose-600'}">${ev.sign}${ev.symbol} ${fmt(ev.amount)}</span>
+                        ${nTxt ? `<div class="text-[11px] font-bold text-amber-900">නෝට්ටු: ${nTxt}</div>` : ''}
+                    </div>
+                </div>
+                ${exCompareHtml}
+            `;
+
+            document.getElementById('snap-before-bal').textContent = `${ev.symbol} ${fmt(ev.beforeBal)} (${cObj.code})`;
+            const bNotesTxt = formatNotesSummary(ev.beforeNotes, ev.symbol);
+            document.getElementById('snap-before-notes').textContent = bNotesTxt ? `නෝට්ටු: ${bNotesTxt}` : 'නෝට්ටු වර්ග සටහන් නැත / 0 කොළ';
+
+            document.getElementById('snap-after-bal').textContent = `${ev.symbol} ${fmt(ev.afterBal)} (${cObj.code})`;
+            const aNotesTxt = formatNotesSummary(ev.afterNotes, ev.symbol);
+            document.getElementById('snap-after-notes').textContent = aNotesTxt ? `නෝට්ටු: ${aNotesTxt}` : 'නෝට්ටු වර්ග සටහන් නැත / 0 කොළ';
+
+            const snapList = Object.values(ev.vaultSnapshot || {});
+            document.getElementById('snap-vault-body').innerHTML = snapList.map(s => {
+                const snTxt = formatNotesSummary(s.notes, s.symbol);
+                const isTarget = s.code === ev.currency;
+                return `<tr class="${isTarget ? 'bg-indigo-50/70' : 'hover:bg-slate-50'}">
+                    <td class="p-2.5 font-extrabold">${s.code} (${s.symbol}) ${isTarget ? '<span class="ml-1 px-1.5 py-0.5 bg-indigo-600 text-white rounded text-[10px]">මෙම ගනුදෙනුව</span>' : ''}</td>
+                    <td class="p-2.5 text-right font-extrabold text-indigo-800">${s.symbol} ${fmt(s.balance)}</td>
+                    <td class="p-2.5 font-bold text-amber-900">${snTxt || '<span class="text-slate-400 font-normal">නෝට්ටු විස්තර නොමැත</span>'}</td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="3" class="p-5 text-center text-slate-400">ඒ අවස්ථාවේ ගබඩාවේ විදේශ මුදල් කිසිවක් ඉතිරිව නොතිබුණි.</td></tr>`;
+
+            openModal('modal-fx-snapshot');
+        }
+
+        function downloadFxSnapshotPDF() {
+            downloadSectionPDF('snap-pdf-area', `Vault Historical Snapshot (${activeSnapLabel})`, `Vault_Snapshot_${activeSnapLabel}`, 'portrait');
         }
 
         // ==========================================
         // 14. TAB 5: WITHDRAWALS
         // ==========================================
-        function saveWithdraw() {
+        function saveWithdraw(force = false) {
+            if (!force && !guardDoubleClick('saveWithdraw')) return;
             const editId = document.getElementById('wd-edit-id').value;
             const date = document.getElementById('wd-date').value || todayStr();
             const reason = document.getElementById('wd-reason').value.trim() || 'Withdrawal';
             const amount = parseFloat(document.getElementById('wd-amount').value || 0);
             if (amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+
+            if (!editId && !force) {
+                const dup = state.withdraws.find(x => x.date === date && Math.abs(Number(x.amount || 0) - amount) < 0.01 && (x.reason || '').toLowerCase() === reason.toLowerCase());
+                if (dup) {
+                    openConfirmModal(
+                        '⚠️ සමාන මුදල් ගැනීමක් ඇත (Duplicate Withdrawal)',
+                        `${date} දිනට "${reason}" ලෙස Rs. ${fmt(amount)} ක සටහනක් දැනටමත් ඇත.
+
+මෙය නැවතත් Save කිරීමට අවශ්‍යද?`,
+                        () => saveWithdraw(true),
+                        'ඔව්, නැවත Save කරන්න'
+                    );
+                    return;
+                }
+            }
+
             if (editId) {
                 const idx = state.withdraws.findIndex(x => String(x.id) === String(editId));
                 if (idx !== -1) state.withdraws[idx] = { ...state.withdraws[idx], date, reason, amount };
             } else {
                 state.withdraws.unshift({ id: Date.now(), date, reason, amount });
             }
-            resetWithdrawForm(); saveStateToCloud(); renderAll();
+            resetWithdrawForm(); saveStateToCloud(['withdraws']); renderAll();
             showToast('Withdrawal saved!', 'success');
         }
         function editWithdraw(id) {
@@ -2878,7 +3541,7 @@
                 tot += Number(w.amount || 0);
                 return `<tr class="hover:bg-slate-50">
                     <td class="p-3 whitespace-nowrap">${w.date}</td>
-                    <td class="p-3 font-semibold">${w.reason}</td>
+                    <td class="p-3 font-semibold">${escHtml(w.reason)}</td>
                     <td class="p-3 text-right font-bold text-rose-600">Rs. ${fmt(w.amount)}</td>
                     <td class="p-3 text-center no-print">
                         <button onclick="editWithdraw(${w.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
@@ -2892,20 +3555,37 @@
         // ==========================================
         // 15. TAB 6: LOANS GIVEN
         // ==========================================
-        function saveLoanGiven() {
+        function saveLoanGiven(force = false) {
+            if (!force && !guardDoubleClick('saveLoanGiven')) return;
             const editId = document.getElementById('lg-edit-id').value;
             const date = document.getElementById('lg-date').value || todayStr();
             const name = document.getElementById('lg-name').value.trim();
             const amount = parseFloat(document.getElementById('lg-amount').value || 0);
             const note = document.getElementById('lg-note').value.trim();
             if (!name || amount <= 0) { showToast('නම සහ මුදල ඇතුළත් කරන්න.', 'error'); return; }
+
+            if (!editId && !force) {
+                const dup = state.loansGiven.find(x => x.date === date && (x.name || '').toLowerCase() === name.toLowerCase() && Math.abs(Number(x.amount || 0) - amount) < 0.01);
+                if (dup) {
+                    openConfirmModal(
+                        '⚠️ සමාන ණය සටහනක් ඇත (Duplicate Loan)',
+                        `${date} දිනට "${name}" හට Rs. ${fmt(amount)} ක ණයක් දැනටමත් ඇතුළත් කර ඇත.
+
+නැවතත් Save කරන්නද?`,
+                        () => saveLoanGiven(true),
+                        'ඔව්, නැවත Save කරන්න'
+                    );
+                    return;
+                }
+            }
+
             if (editId) {
                 const idx = state.loansGiven.findIndex(x => String(x.id) === String(editId));
                 if (idx !== -1) state.loansGiven[idx] = { ...state.loansGiven[idx], date, name, amount, note };
             } else {
                 state.loansGiven.unshift({ id: Date.now(), date, name, amount, note, payments: [] });
             }
-            resetLoanGivenForm(); saveStateToCloud(); renderAll();
+            resetLoanGivenForm(); saveStateToCloud(['loansGiven']); renderAll();
             showToast('Loan Given saved!', 'success');
         }
         function editLoanGiven(id) {
@@ -2943,13 +3623,14 @@
             openModal('modal-lg-repay');
         }
         function saveLoanGivenRepay() {
+            if (!guardDoubleClick('saveLoanGivenRepay')) return;
             const id = Number(document.getElementById('lgr-loan-id').value);
             const l = state.loansGiven.find(x => x.id === id);
             const amount = parseFloat(document.getElementById('lgr-amount').value || 0);
             if (!l || amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
             if (!Array.isArray(l.payments)) l.payments = [];
             l.payments.push({ date: document.getElementById('lgr-date').value || todayStr(), amount, method: document.getElementById('lgr-method').value, note: document.getElementById('lgr-note').value.trim() });
-            saveStateToCloud(); closeModal('modal-lg-repay'); renderAll();
+            saveStateToCloud(['loansGiven']); closeModal('modal-lg-repay'); renderAll();
             showToast('Repayment saved!', 'success');
         }
         function renderLoansGiven() {
@@ -2964,7 +3645,7 @@
                 </div>`).join('') || '<span class="text-xs text-slate-400">No repayments</span>';
                 return `<tr class="hover:bg-slate-50">
                     <td class="p-3 whitespace-nowrap">${l.date}</td>
-                    <td class="p-3"><div class="font-bold">${l.name}</div><div class="text-[11px] text-slate-500">${l.note || ''}</div></td>
+                    <td class="p-3"><div class="font-bold">${escHtml(l.name)}</div><div class="text-[11px] text-slate-500">${escHtml(l.note || '')}</div></td>
                     <td class="p-3 text-right font-bold whitespace-nowrap">${fmt(l.amount)}</td>
                     <td class="p-3 min-w-[200px]">${hist}</td>
                     <td class="p-3 text-right font-bold text-emerald-700 whitespace-nowrap">${fmt(paid)}</td>
@@ -2982,7 +3663,8 @@
         // ==========================================
         // 16. TAB 7: MY LOANS (APPLIED LOANS)
         // ==========================================
-        function saveMyLoan() {
+        function saveMyLoan(force = false) {
+            if (!force && !guardDoubleClick('saveMyLoan')) return;
             const editId = document.getElementById('ml-edit-id').value;
             const lender = document.getElementById('ml-lender').value.trim();
             const purpose = document.getElementById('ml-purpose').value.trim();
@@ -2992,13 +3674,29 @@
             const nextDueDate = document.getElementById('ml-nextdue').value || todayStr();
             const reminderDays = parseInt(document.getElementById('ml-remdays').value || '5', 10);
             if (!lender || totalAmount <= 0) { showToast('බැංකුව සහ ණය මුදල ඇතුළත් කරන්න.', 'error'); return; }
+
+            if (!editId && !force) {
+                const dup = state.myLoans.find(x => (x.lender || '').toLowerCase() === lender.toLowerCase() && Math.abs(Number(x.totalAmount || 0) - totalAmount) < 0.01 && x.startDate === startDate);
+                if (dup) {
+                    openConfirmModal(
+                        '⚠️ සමාන ණය ගිණුමක් ඇත (Duplicate Loan)',
+                        `"${lender}" වෙතින් Rs. ${fmt(totalAmount)} ක ණයක් (${startDate}) දැනටමත් ඇත.
+
+නැවතත් Save කරන්නද?`,
+                        () => saveMyLoan(true),
+                        'ඔව්, නැවත Save කරන්න'
+                    );
+                    return;
+                }
+            }
+
             if (editId) {
                 const idx = state.myLoans.findIndex(x => String(x.id) === String(editId));
                 if (idx !== -1) state.myLoans[idx] = { ...state.myLoans[idx], lender, purpose, totalAmount, monthlyInstallment, startDate, nextDueDate, reminderDays };
             } else {
                 state.myLoans.unshift({ id: Date.now(), lender, purpose, totalAmount, monthlyInstallment, startDate, nextDueDate, reminderDays, payments: [] });
             }
-            resetMyLoanForm(); saveStateToCloud(); renderAll();
+            resetMyLoanForm(); saveStateToCloud(['myLoans']); renderAll();
             showToast('My Loan saved!', 'success');
         }
         function editMyLoan(id) {
@@ -3041,6 +3739,7 @@
             openModal('modal-ml-pay');
         }
         function saveMyLoanPayment() {
+            if (!guardDoubleClick('saveMyLoanPayment')) return;
             const id = Number(document.getElementById('mlp-loan-id').value);
             const l = state.myLoans.find(x => x.id === id);
             const amount = parseFloat(document.getElementById('mlp-amount').value || 0);
@@ -3048,7 +3747,7 @@
             if (!Array.isArray(l.payments)) l.payments = [];
             l.payments.push({ date: document.getElementById('mlp-date').value || todayStr(), amount, note: document.getElementById('mlp-note').value.trim() });
             l.nextDueDate = document.getElementById('mlp-nextdue').value || addOneMonth(l.nextDueDate);
-            saveStateToCloud(); closeModal('modal-ml-pay'); renderAll();
+            saveStateToCloud(['myLoans']); closeModal('modal-ml-pay'); renderAll();
             showToast('වාරිකය සටහන් කළා!', 'success');
         }
         function renderMyLoans() {
@@ -3063,9 +3762,12 @@
                 if (rem <= 0) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">Settled</span>`;
                 else if (diff < 0) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white">${l.nextDueDate} (Overdue)</span>`;
                 else if (diff <= remDays) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">${l.nextDueDate} (Due Soon)</span>`;
-                const hist = toArr(l.payments).map(p => `<div class="text-[11px] bg-slate-50 px-2 py-0.5 rounded border mb-1"><b>${p.date}</b> • Rs.${fmt(p.amount)}</div>`).join('') || '<span class="text-xs text-slate-400">No payments</span>';
+                const hist = toArr(l.payments).map((p, idx) => `<div class="flex justify-between items-center gap-2 text-[11px] bg-slate-50 px-2 py-1 rounded border mb-1">
+                    <span><b>${p.date}</b> • Rs.${fmt(p.amount)}${p.note ? ' <span class="text-slate-500">(' + escHtml(p.note) + ')</span>' : ''}</span>
+                    <button onclick="requestPasswordAction('DEL_ML_PAY', {loanId:${l.id}, idx:${idx}}, 'මෙම ණය වාරිකය (${p.date} • Rs.${fmt(p.amount)}) මකා දමන්නද?')" class="text-rose-600 font-bold hover:text-rose-800 no-print" title="මෙම වාරිකය මකන්න">✕</button>
+                </div>`).join('') || '<span class="text-xs text-slate-400">No payments</span>';
                 return `<tr class="hover:bg-slate-50">
-                    <td class="p-3"><div class="font-bold">${l.lender}</div><div class="text-[11px] text-slate-500">${l.purpose || ''}</div></td>
+                    <td class="p-3"><div class="font-bold">${escHtml(l.lender)}</div><div class="text-[11px] text-slate-500">${escHtml(l.purpose || '')}</div></td>
                     <td class="p-3 text-right whitespace-nowrap"><div class="font-bold">${fmt(l.totalAmount)}</div><div class="text-[11px] text-orange-700">${fmt(l.monthlyInstallment)}/mo</div></td>
                     <td class="p-3 whitespace-nowrap">${badge}</td>
                     <td class="p-3 min-w-[180px]">${hist}</td>
@@ -3100,30 +3802,56 @@
                 dueDay: parseInt(document.getElementById('bp-dueday').value || '5', 10),
                 startMonth: document.getElementById('bp-startmonth').value || todayStr().substring(0, 7)
             };
-            saveStateToCloud(); renderAll();
+            saveStateToCloud(['bankPlan']); renderAll();
             showToast('බැංකු පොතේ සැලැස්ම සුරැකුණි!', 'success');
         }
-        function quickDepositCurrentMonth() {
+        function quickDepositCurrentMonth(force = false) {
+            if (!force && !guardDoubleClick('quickBankDep')) return;
             const curMonth = todayStr().substring(0, 7);
             const amt = Number(state.bankPlan.monthlyAmount || 1000);
+            if (!force && state.bankDeposits.some(d => d.forMonth === curMonth)) {
+                openConfirmModal(
+                    '⚠️ මෙම මාසයට දැනටමත් තැන්පත් කර ඇත',
+                    `${curMonth} මාසය සඳහා දැනටමත් බැංකු පොතට මුදල් තැන්පත් කර ඇත.
+
+මෙම මාසයට නැවතත් Rs. ${fmt(amt)} තැන්පත් කිරීමට අවශ්‍යද?`,
+                    () => quickDepositCurrentMonth(true),
+                    'ඔව්, නැවත තැන්පත් කරන්න'
+                );
+                return;
+            }
             state.bankDeposits.unshift({ id: Date.now(), forMonth: curMonth, date: todayStr(), amount: amt, note: 'Monthly Auto Deposit' });
-            saveStateToCloud(); renderAll();
+            saveStateToCloud(['bankDeposits']); renderAll();
             showToast(`${curMonth} මාසයේ Rs. ${fmt(amt)} තැන්පත් කළා!`, 'success');
         }
-        function saveBankDeposit() {
+        function saveBankDeposit(force = false) {
+            if (!force && !guardDoubleClick('saveBankDep')) return;
             const editId = document.getElementById('bd-edit-id').value;
             const forMonth = document.getElementById('bd-month').value || todayStr().substring(0, 7);
             const date = document.getElementById('bd-date').value || todayStr();
             const amount = parseFloat(document.getElementById('bd-amount').value || 0);
             const note = document.getElementById('bd-note').value.trim();
             if (amount <= 0) { showToast('Enter valid amount.', 'error'); return; }
+
+            if (!editId && !force && state.bankDeposits.some(d => d.forMonth === forMonth)) {
+                openConfirmModal(
+                    '⚠️ මෙම මාසයට දැනටමත් තැන්පතුවක් ඇත',
+                    `${forMonth} මාසය සඳහා දැනටමත් තැන්පතුවක් සටහන් කර ඇත.
+
+තවත් Rs. ${fmt(amount)} තැන්පතුවක් එක් කිරීමට අවශ්‍යද?`,
+                    () => saveBankDeposit(true),
+                    'ඔව්, එක් කරන්න'
+                );
+                return;
+            }
+
             if (editId) {
                 const idx = state.bankDeposits.findIndex(x => String(x.id) === String(editId));
                 if (idx !== -1) state.bankDeposits[idx] = { ...state.bankDeposits[idx], forMonth, date, amount, note };
             } else {
                 state.bankDeposits.unshift({ id: Date.now(), forMonth, date, amount, note });
             }
-            resetBankDepForm(); saveStateToCloud(); renderAll();
+            resetBankDepForm(); saveStateToCloud(['bankDeposits']); renderAll();
             showToast('Deposit saved!', 'success');
         }
         function editBankDeposit(id) {
@@ -3173,7 +3901,7 @@
                 <td class="p-2.5 font-bold text-teal-800">${d.forMonth}</td>
                 <td class="p-2.5 whitespace-nowrap">${d.date}</td>
                 <td class="p-2.5 text-right font-bold text-emerald-700">Rs. ${fmt(d.amount)}</td>
-                <td class="p-2.5">${d.note || '-'}</td>
+                <td class="p-2.5">${escHtml(d.note || '-')}</td>
                 <td class="p-2.5 text-center no-print">
                     <button onclick="editBankDeposit(${d.id})" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">✏️</button>
                     <button onclick="requestPasswordAction('DEL_BANK_DEP', ${d.id}, 'Delete deposit?')" class="px-2 py-1 bg-rose-100 text-rose-700 rounded text-xs font-bold">🗑️</button>
@@ -3192,6 +3920,7 @@
             state.tours.forEach(t => { if (!t.start || (year !== 'ALL' && t.start.substring(0, 4) !== year)) return; const m = t.start.substring(0, 7); ensure(m); map[m].bata += Number(t.bata || 0); map[m].tourInc += getTourIncomeVal(t); map[m].tips += getTourTipsLkr(t); map[m].exp += Number(t.exp || 0); });
             state.ebook.forEach(e => { if (!e.date || (year !== 'ALL' && e.date.substring(0, 4) !== year)) return; const m = e.date.substring(0, 7); ensure(m); if (e.type === 'INCOME') map[m].dirInc += Number(e.amount || 0); else map[m].exp += Number(e.amount || 0); });
             state.withdraws.forEach(w => { if (!w.date || (year !== 'ALL' && w.date.substring(0, 4) !== year)) return; const m = w.date.substring(0, 7); ensure(m); map[m].exp += Number(w.amount || 0); });
+            state.myLoans.forEach(l => toArr(l.payments).forEach(p => { if (!p.date || (year !== 'ALL' && p.date.substring(0, 4) !== year)) return; const m = p.date.substring(0, 7); ensure(m); map[m].exp += Number(p.amount || 0); }));
             state.bankDeposits.forEach(d => { if (!d.date || (year !== 'ALL' && d.date.substring(0, 4) !== year)) return; const m = d.date.substring(0, 7); ensure(m); map[m].bank += Number(d.amount || 0); });
 
             let tB = 0, tTI = 0, tDI = 0, tTp = 0, tE = 0, tBk = 0, tNet = 0;
@@ -3219,10 +3948,10 @@
             const list = state.deleteLogs.filter(l => !q || `${l.timestamp} ${l.userEmail} ${l.module} ${l.details} ${l.reason}`.toLowerCase().includes(q));
             document.getElementById('logs-body').innerHTML = list.map(l => `<tr class="hover:bg-slate-50">
                 <td class="p-3 whitespace-nowrap font-mono text-xs text-slate-500">${l.timestamp}</td>
-                <td class="p-3 text-xs font-semibold">${l.userEmail}</td>
-                <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">${l.module}</span></td>
-                <td class="p-3">${l.details}</td>
-                <td class="p-3 text-slate-600">${l.reason}</td>
+                <td class="p-3 text-xs font-semibold">${escHtml(l.userEmail)}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">${escHtml(l.module)}</span></td>
+                <td class="p-3">${escHtml(l.details)}</td>
+                <td class="p-3 text-slate-600">${escHtml(l.reason)}</td>
             </tr>`).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">ආරක්ෂක සටහන් නොමැත.</td></tr>`;
         }
 
@@ -3271,7 +4000,7 @@
                     const d = JSON.parse(ev.target.result);
                     if (d.loans && !d.loansGiven) d.loansGiven = d.loans; // Backward compatibility with old mylast.html
                     state = normalizeState(d);
-                    saveStateToCloud();
+                    saveStateToCloud('__FULL__');
                     renderRatesBar(); renderTourTipsInputs(); syncBankPlanInputs(); renderAll();
                     showToast('Backup restored & synced to Firebase Cloud!', 'success');
                 } catch (err) {
